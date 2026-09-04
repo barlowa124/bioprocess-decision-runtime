@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bioprocess-decision-runtime"
+version = "0.1.0"
+description = "Interpretable-by-construction runtime for bounded synthetic bioprocess decisions"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Angus Barlow" }]
+dependencies = [
+    "numpy>=1.26,<2.4",
+    "scikit-learn>=1.6,<1.9",
+]
+
+[project.optional-dependencies]
+gemma = [
+    "torch==2.7.1",
+    "transformers==4.53.3",
+]
+proof = [
+    "z3-solver==4.15.3.0",
+]
+
+[project.scripts]
+bioprocess-runtime = "bioprocess_runtime.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["bioprocess_runtime*"]

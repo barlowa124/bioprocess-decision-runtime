@@ -1,0 +1,301 @@
+{
+  "complete_argument_binding_established": false,
+  "entries": [
+    {
+      "artifact_sha256": "8a9546206d1518e7c0ebfdbfaae81634805dadfc9aa7b4d11b0cd7cfedf10dbc",
+      "artifact_valid": true,
+      "block": [
+        32,
+        1,
+        1
+      ],
+      "boundary_pointer_matches": [
+        {
+          "parameter_byte_offset": 280,
+          "parameter_index": 0,
+          "role": "input",
+          "temporal_status": "pre_launch_retained",
+          "tensor_sha256": "75501cdbc12c6471240304849f872f810dfd5afb051904425b562eb5542d6ca7"
+        },
+        {
+          "parameter_byte_offset": 288,
+          "parameter_index": 0,
+          "role": "parameter",
+          "temporal_status": "pre_launch_retained",
+          "tensor_sha256": "302f4385a18dbb22515c0e99b651c61458738e742df05a71df59a4bf9aeb7c74"
+        },
+        {
+          "parameter_byte_offset": 296,
+          "parameter_index": 0,
+          "role": "output",
+          "temporal_status": "post_launch_retrospective",
+          "tensor_sha256": "41463482613c101453bf7dd25ee55cf041564695656e543bd31c6b66b5ac7c7c"
+        },
+        {
+          "parameter_byte_offset": 304,
+          "parameter_index": 0,
+          "role": "output",
+          "temporal_status": "post_launch_retrospective",
+          "tensor_sha256": "41463482613c101453bf7dd25ee55cf041564695656e543bd31c6b66b5ac7c7c"
+        }
+      ],
+      "callback": "cuLaunchKernel",
+      "correlation_id": 293,
+      "expected_module": "model.layers.0.self_attn.q_proj",
+      "grid": [
+        16,
+        8,
+        1
+      ],
+      "input_boundary_pointer_match": true,
+      "kernel_name": "_ZN7cutlass7Kernel2I68cutlass_80_wmma_tensorop_bf16_s161616gemm_bf16_16x16_128x1_tn_align8EEvNT_6ParamsE",
+      "module_scoped_launches": 1,
+      "parameter_boundary_pointer_match": true,
+      "parameter_count": 1,
+      "parameter_sizes": [
+        360
+      ],
+      "retrospective_output_address_match": true,
+      "shared_memory_bytes": 8704,
+      "storage_range_matches": [
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.self_attn.q_proj",
+          "parameter_byte_offset": 280,
+          "parameter_index": 0,
+          "role": "input",
+          "storage_offset_bytes": 0,
+          "tensor_sha256": "75501cdbc12c6471240304849f872f810dfd5afb051904425b562eb5542d6ca7"
+        },
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.self_attn.q_proj",
+          "parameter_byte_offset": 288,
+          "parameter_index": 0,
+          "role": "parameter",
+          "storage_offset_bytes": 0,
+          "tensor_sha256": "302f4385a18dbb22515c0e99b651c61458738e742df05a71df59a4bf9aeb7c74"
+        },
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.self_attn.q_proj",
+          "parameter_byte_offset": 296,
+          "parameter_index": 0,
+          "role": "output",
+          "storage_offset_bytes": 0,
+          "tensor_sha256": "41463482613c101453bf7dd25ee55cf041564695656e543bd31c6b66b5ac7c7c"
+        },
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.self_attn.q_proj",
+          "parameter_byte_offset": 304,
+          "parameter_index": 0,
+          "role": "output",
+          "storage_offset_bytes": 0,
+          "tensor_sha256": "41463482613c101453bf7dd25ee55cf041564695656e543bd31c6b66b5ac7c7c"
+        }
+      ],
+      "total_symbol_launches": 54
+    },
+    {
+      "artifact_sha256": "205afe16a0af459539aab3cb0dfd4cc678d72cc0b569e31ca186e71660797686",
+      "artifact_valid": true,
+      "block": [
+        32,
+        4,
+        1
+      ],
+      "boundary_pointer_matches": [],
+      "callback": "cuLaunchKernel",
+      "correlation_id": 342,
+      "expected_module": "model.layers.0.self_attn",
+      "grid": [
+        1,
+        4,
+        1
+      ],
+      "input_boundary_pointer_match": false,
+      "kernel_name": "_Z43fmha_cutlassF_bf16_aligned_32x128_gmem_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass10bfloat16_tENS1_4arch4Sm80ELb1ELi32ELi128ELi65536ELb1ELb1EE6ParamsE",
+      "module_scoped_launches": 1,
+      "parameter_boundary_pointer_match": false,
+      "parameter_count": 1,
+      "parameter_sizes": [
+        264
+      ],
+      "retrospective_output_address_match": false,
+      "shared_memory_bytes": 51200,
+      "storage_range_matches": [
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.self_attn",
+          "parameter_byte_offset": 0,
+          "parameter_index": 0,
+          "role": "attention_dispatch_input_0",
+          "storage_offset_bytes": 0,
+          "temporal_status": "pre_launch_retained",
+          "tensor_sha256": "d1f29cc87b2a2add7cdffcf5ef64c7e4e4d1770d96d2bd6ea60414a12d4cf5ac"
+        },
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.self_attn",
+          "parameter_byte_offset": 8,
+          "parameter_index": 0,
+          "role": "attention_dispatch_input_1",
+          "storage_offset_bytes": 0,
+          "temporal_status": "pre_launch_retained",
+          "tensor_sha256": "37eaa4ab6adf127617fdb2b16f59741be2f41aafe628659f7e0b3bbd8c6990fe"
+        },
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.self_attn",
+          "parameter_byte_offset": 16,
+          "parameter_index": 0,
+          "role": "attention_dispatch_input_2",
+          "storage_offset_bytes": 0,
+          "temporal_status": "pre_launch_retained",
+          "tensor_sha256": "d8725260d3088eb7f26564e2d5b5f8ea3c6f01032ff63c860d0e49a130326b5b"
+        },
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.self_attn",
+          "parameter_byte_offset": 64,
+          "parameter_index": 0,
+          "role": "attention_dispatch_output_0",
+          "storage_offset_bytes": 0,
+          "temporal_status": "post_launch_retrospective",
+          "tensor_sha256": "4f8183e0c22c56af63e5c134953135571870bade7944b46b92e62755ee4ee01d"
+        }
+      ],
+      "total_symbol_launches": 18
+    },
+    {
+      "artifact_sha256": "f55c4871dbbfbe6314ffeafa2906acc570326a837788419005a6f5d9ef2aa20f",
+      "artifact_valid": true,
+      "block": [
+        32,
+        16,
+        1
+      ],
+      "boundary_pointer_matches": [
+        {
+          "parameter_byte_offset": 984,
+          "parameter_index": 0,
+          "role": "output",
+          "temporal_status": "post_launch_retrospective",
+          "tensor_sha256": "75501cdbc12c6471240304849f872f810dfd5afb051904425b562eb5542d6ca7"
+        }
+      ],
+      "callback": "cuLaunchKernel",
+      "correlation_id": 283,
+      "expected_module": "model.layers.0.input_layernorm",
+      "grid": [
+        2,
+        1,
+        1
+      ],
+      "input_boundary_pointer_match": false,
+      "kernel_name": "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_7MeanOpsIffffEEjfLi4ELi4EEEEEvT1_",
+      "module_scoped_launches": 1,
+      "parameter_boundary_pointer_match": false,
+      "parameter_count": 1,
+      "parameter_sizes": [
+        1048
+      ],
+      "retrospective_output_address_match": true,
+      "shared_memory_bytes": 0,
+      "storage_range_matches": [
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.input_layernorm",
+          "parameter_byte_offset": 984,
+          "parameter_index": 0,
+          "role": "output",
+          "storage_offset_bytes": 0,
+          "tensor_sha256": "75501cdbc12c6471240304849f872f810dfd5afb051904425b562eb5542d6ca7"
+        }
+      ],
+      "total_symbol_launches": 109
+    },
+    {
+      "artifact_sha256": "ce4b0d6ff1ebd3e2a0a479096f942ab386916001b535ded21a6ea4a1204d8508",
+      "artifact_valid": true,
+      "block": [
+        128,
+        1,
+        1
+      ],
+      "boundary_pointer_matches": [
+        {
+          "parameter_byte_offset": 0,
+          "parameter_index": 2,
+          "role": "output",
+          "temporal_status": "post_launch_retrospective",
+          "tensor_sha256": "24e038d0dfd515534413b859ab4d249a3acc0191bfe9bd11e6962619348acb5f"
+        },
+        {
+          "parameter_byte_offset": 8,
+          "parameter_index": 2,
+          "role": "input",
+          "temporal_status": "pre_launch_retained",
+          "tensor_sha256": "48503cc81b62d83ad750af19c7b8a9507c60511d9bb453bb95035387c77a9380"
+        }
+      ],
+      "callback": "cuLaunchKernel",
+      "correlation_id": 373,
+      "expected_module": "model.layers.0.mlp.act_fn",
+      "grid": [
+        60,
+        1,
+        1
+      ],
+      "input_boundary_pointer_match": true,
+      "kernel_name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_18GeluCUDAKernelImplERNS_18TensorIteratorBaseENS0_8GeluTypeEENKUlvE_clEvENKUlvE2_clEvEUlN3c108BFloat16EE_St5arrayIPcLy2EEEEviT0_T1_",
+      "module_scoped_launches": 1,
+      "parameter_boundary_pointer_match": false,
+      "parameter_count": 3,
+      "parameter_sizes": [
+        4,
+        1,
+        16
+      ],
+      "retrospective_output_address_match": true,
+      "shared_memory_bytes": 0,
+      "storage_range_matches": [
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.mlp.act_fn",
+          "parameter_byte_offset": 0,
+          "parameter_index": 2,
+          "role": "output",
+          "storage_offset_bytes": 0,
+          "tensor_sha256": "24e038d0dfd515534413b859ab4d249a3acc0191bfe9bd11e6962619348acb5f"
+        },
+        {
+          "equals_tensor_data_pointer": true,
+          "module": "model.layers.0.mlp.act_fn",
+          "parameter_byte_offset": 8,
+          "parameter_index": 2,
+          "role": "input",
+          "storage_offset_bytes": 0,
+          "tensor_sha256": "48503cc81b62d83ad750af19c7b8a9507c60511d9bb453bb95035387c77a9380"
+        }
+      ],
+      "total_symbol_launches": 18
+    }
+  ],
+  "entries_with_input_boundary_match": 2,
+  "entries_with_parameter_boundary_match": 1,
+  "entries_with_retrospective_output_address_match": 3,
+  "limitations": [
+    "Aligned 64-bit values inside packed parameters are pointer candidates until signatures are independently typed.",
+    "Pointer equality or storage containment does not establish read/write direction, bounds of access, aliasing, or access behavior.",
+    "Post-launch output addresses can equal earlier internal allocations through allocator reuse until a typed field resolves the role.",
+    "Fused and reduction kernels can consume intermediates not present at the enclosing module boundary."
+  ],
+  "scope": "CUPTI driver-entry launch parameter commitments with pre-launch retained input/parameter matches and post-launch retrospective output-address matches; not typed signature or memory-access proof.",
+  "storage_range_match_count": 11,
+  "summary_sha256": "ac9c203f5d8c4f63b4726261db9f5c715c86f0b4f1f1b87aa9dc13e824000dbe",
+  "total_entries": 4,
+  "typed_kernel_signatures_established": false,
+  "valid_entries": 4
+}

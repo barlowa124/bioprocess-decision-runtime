@@ -1,0 +1,2060 @@
+{
+  "all_expression_instruction_semantics_bound": false,
+  "all_selected_root_intervals_full_width_unknown": true,
+  "all_selected_roots_have_opaque_blockers": true,
+  "assumption_conditioned_effective_address_bounds_established": false,
+  "available_selections": 5,
+  "bounded_call_string_expression_reaching_definitions_established": true,
+  "bounded_predicate_reaching_definitions_established": true,
+  "carry_capture_protocol_established": true,
+  "carry_equation_activation_allowed": false,
+  "carry_semantics_qualification": {
+    "carry_capture_protocol": {
+      "block_size": [
+        32,
+        4,
+        1
+      ],
+      "compute_capability": "8.9",
+      "dynamic_observations_present": false,
+      "evidence_bundle_required_fields": [
+        "backend_version",
+        "capture_tool_sha256",
+        "cubin_sha256",
+        "driver_version",
+        "kernel_name",
+        "nvcc_version",
+        "observation_records",
+        "protocol_sha256"
+      ],
+      "grid_size": [
+        1,
+        4,
+        1
+      ],
+      "hardware_semantics_established": false,
+      "independent_reproduction_complete": false,
+      "instrumentation_backend": "NVBit-compatible dynamic SASS instrumentation",
+      "minimum_repetitions_per_vector": 3,
+      "nsight_certificate_sha256": "519ab0dd02f00ed10d1e466587ffbd0c832d1e0795aa0d6daba258956c792ccb",
+      "pair_capture_requirements": [
+        {
+          "capture_points": [
+            "before_low_instruction",
+            "after_low_instruction",
+            "before_high_instruction",
+            "after_high_instruction"
+          ],
+          "capture_requirement_sha256": "faf98fec405093389a3d9a3678f6345adbb9b3ad30a84f8e643c4df163a4a919",
+          "field": "query_ptr",
+          "high_instruction_offset": 6064,
+          "high_opcode": "LEA.HI.X",
+          "low_instruction_offset": 6000,
+          "low_opcode": "LEA",
+          "minimum_distinct_observed_predicate_patterns": 2,
+          "pair_binding_sha256": "c36a1da6aefe9a1ec5fb70bb3a1f5686be5ce20fa62fe927cdbf2d636dd7f796",
+          "predicates": [
+            "P0"
+          ],
+          "required_reference_carry_classes": [
+            0,
+            1
+          ],
+          "required_values": [
+            "active_lane_mask",
+            "block_coordinates",
+            "thread_coordinates",
+            "source_register_values",
+            "destination_register_values",
+            "predicate_values"
+          ]
+        },
+        {
+          "capture_points": [
+            "before_low_instruction",
+            "after_low_instruction",
+            "before_high_instruction",
+            "after_high_instruction"
+          ],
+          "capture_requirement_sha256": "7a3c672fd2878d3ecf1bea2b373e569770cfa3640cf59882ae97128a0d8753fd",
+          "field": "key_ptr",
+          "high_instruction_offset": 8128,
+          "high_opcode": "LEA.HI.X",
+          "low_instruction_offset": 8096,
+          "low_opcode": "LEA",
+          "minimum_distinct_observed_predicate_patterns": 2,
+          "pair_binding_sha256": "4a3da4e968de4f99691e093dbdcacb68cdf695906eff89517417fbefdb0b1d49",
+          "predicates": [
+            "P3"
+          ],
+          "required_reference_carry_classes": [
+            0,
+            1
+          ],
+          "required_values": [
+            "active_lane_mask",
+            "block_coordinates",
+            "thread_coordinates",
+            "source_register_values",
+            "destination_register_values",
+            "predicate_values"
+          ]
+        },
+        {
+          "capture_points": [
+            "before_low_instruction",
+            "after_low_instruction",
+            "before_high_instruction",
+            "after_high_instruction"
+          ],
+          "capture_requirement_sha256": "837f54eb394d6128386da29e614dea91d72ef945009794c4e74057e114350c5f",
+          "field": "value_ptr",
+          "high_instruction_offset": 13200,
+          "high_opcode": "LEA.HI.X",
+          "low_instruction_offset": 13136,
+          "low_opcode": "LEA",
+          "minimum_distinct_observed_predicate_patterns": 2,
+          "pair_binding_sha256": "452817b1474b65c697cf7edb572a4dae41c8440c6ec8b6ada575341ce47dc0f1",
+          "predicates": [
+            "P6"
+          ],
+          "required_reference_carry_classes": [
+            0,
+            1
+          ],
+          "required_values": [
+            "active_lane_mask",
+            "block_coordinates",
+            "thread_coordinates",
+            "source_register_values",
+            "destination_register_values",
+            "predicate_values"
+          ]
+        },
+        {
+          "capture_points": [
+            "before_low_instruction",
+            "after_low_instruction",
+            "before_high_instruction",
+            "after_high_instruction"
+          ],
+          "capture_requirement_sha256": "60ee5ffb4f473c5fb08513568c64da567e727fe749ae4da0d4943ae9cfcc8f63",
+          "field": "output_ptr",
+          "high_instruction_offset": 42752,
+          "high_opcode": "IADD3.X",
+          "low_instruction_offset": 42656,
+          "low_opcode": "IADD3",
+          "minimum_distinct_observed_predicate_patterns": 3,
+          "pair_binding_sha256": "b0255a1d0b91fe101021d542731d4b9ba07fedd241a72a6fde0c8a58e2cbaa17",
+          "predicates": [
+            "P4",
+            "P6"
+          ],
+          "required_reference_carry_classes": [
+            0,
+            1,
+            2
+          ],
+          "required_values": [
+            "active_lane_mask",
+            "block_coordinates",
+            "thread_coordinates",
+            "source_register_values",
+            "destination_register_values",
+            "predicate_values"
+          ]
+        },
+        {
+          "capture_points": [
+            "before_low_instruction",
+            "after_low_instruction",
+            "before_high_instruction",
+            "after_high_instruction"
+          ],
+          "capture_requirement_sha256": "6c4c9f54bd9afd679b2461e3cbf72354bd8831f6f48de0e449f4ea781568f332",
+          "field": "output_accum_ptr",
+          "high_instruction_offset": 46496,
+          "high_opcode": "IADD3.X",
+          "low_instruction_offset": 46480,
+          "low_opcode": "IADD3",
+          "minimum_distinct_observed_predicate_patterns": 2,
+          "pair_binding_sha256": "f2477f9ea6ff7e770acbc4471221850f6b85167b36d378093c3a2b2b7979e558",
+          "predicates": [
+            "P1"
+          ],
+          "required_reference_carry_classes": [
+            0,
+            1
+          ],
+          "required_values": [
+            "active_lane_mask",
+            "block_coordinates",
+            "thread_coordinates",
+            "source_register_values",
+            "destination_register_values",
+            "predicate_values"
+          ]
+        }
+      ],
+      "protocol_sha256": "b51e8da12c991c03ff3167df7ad98c42b69732120695b7a21958fca17b01cab5",
+      "protocol_version": 1,
+      "required_host_os": "Linux",
+      "scope": "Dynamic observation protocol for characterizing selected SASS predicate/carry pairs; observations do not by themselves establish hardware semantics.",
+      "truth_tables_complete": false
+    },
+    "carry_capture_protocol_established": true,
+    "carry_equation_activation_allowed": false,
+    "compute_capability": "8.9",
+    "expected_fields": [
+      "key_ptr",
+      "output_accum_ptr",
+      "output_ptr",
+      "query_ptr",
+      "value_ptr"
+    ],
+    "hardware_semantics_established": false,
+    "nsight_certificate_sha256": "519ab0dd02f00ed10d1e466587ffbd0c832d1e0795aa0d6daba258956c792ccb",
+    "pair_qualification_records": [
+      {
+        "carry_arithmetic_established": false,
+        "carry_encoding_established": false,
+        "dynamic_truth_table_complete": false,
+        "field": "query_ptr",
+        "high_opcode": "LEA.HI.X",
+        "low_opcode": "LEA",
+        "pair_binding_sha256": "c36a1da6aefe9a1ec5fb70bb3a1f5686be5ce20fa62fe927cdbf2d636dd7f796",
+        "predicate_count": 1,
+        "qualification_record_sha256": "1b725eb3a29bebccd595e55b43beb9df020eae4beefb67868bb16059fba9c33e",
+        "required_dynamic_truth_table": "one_predicate"
+      },
+      {
+        "carry_arithmetic_established": false,
+        "carry_encoding_established": false,
+        "dynamic_truth_table_complete": false,
+        "field": "key_ptr",
+        "high_opcode": "LEA.HI.X",
+        "low_opcode": "LEA",
+        "pair_binding_sha256": "4a3da4e968de4f99691e093dbdcacb68cdf695906eff89517417fbefdb0b1d49",
+        "predicate_count": 1,
+        "qualification_record_sha256": "9cb2afc19737004b9bf80fea761b3503f394c21589f8823ab6b7b5135cc9b5d1",
+        "required_dynamic_truth_table": "one_predicate"
+      },
+      {
+        "carry_arithmetic_established": false,
+        "carry_encoding_established": false,
+        "dynamic_truth_table_complete": false,
+        "field": "value_ptr",
+        "high_opcode": "LEA.HI.X",
+        "low_opcode": "LEA",
+        "pair_binding_sha256": "452817b1474b65c697cf7edb572a4dae41c8440c6ec8b6ada575341ce47dc0f1",
+        "predicate_count": 1,
+        "qualification_record_sha256": "b2e74bf37c3498db6e30267a79c4f98c17cbd3684b23d6a6cc0ab09c57dbc03c",
+        "required_dynamic_truth_table": "one_predicate"
+      },
+      {
+        "carry_arithmetic_established": false,
+        "carry_encoding_established": false,
+        "dynamic_truth_table_complete": false,
+        "field": "output_ptr",
+        "high_opcode": "IADD3.X",
+        "low_opcode": "IADD3",
+        "pair_binding_sha256": "b0255a1d0b91fe101021d542731d4b9ba07fedd241a72a6fde0c8a58e2cbaa17",
+        "predicate_count": 2,
+        "qualification_record_sha256": "8fb5f5c58e00cfee4b16d2fef86460428b01b7594389664e66df5c6fd55ee90c",
+        "required_dynamic_truth_table": "two_predicate"
+      },
+      {
+        "carry_arithmetic_established": false,
+        "carry_encoding_established": false,
+        "dynamic_truth_table_complete": false,
+        "field": "output_accum_ptr",
+        "high_opcode": "IADD3.X",
+        "low_opcode": "IADD3",
+        "pair_binding_sha256": "f2477f9ea6ff7e770acbc4471221850f6b85167b36d378093c3a2b2b7979e558",
+        "predicate_count": 1,
+        "qualification_record_sha256": "7b0ac0848e886b69ac61d1e0b50075b0f37bbafb3a7ba2245d95227fd693c696",
+        "required_dynamic_truth_table": "one_predicate"
+      }
+    ],
+    "proposed_carry_equations_activated": false,
+    "qualification_passed": false,
+    "qualification_sha256": "2faedec1e649da28e62b1714ba5acbb3ab4e47513db08c7170d3ef651271c42a",
+    "requirements": [
+      {
+        "evidence": "Root predicate-pair binding hashes retained in this certificate.",
+        "name": "exact_selected_root_pair_bindings",
+        "satisfied": true
+      },
+      {
+        "evidence": "Exact retained Nsight certificate and compute capability.",
+        "name": "architecture_identity_bound",
+        "satisfied": true
+      },
+      {
+        "evidence": null,
+        "name": "authoritative_instruction_semantics_bound",
+        "satisfied": false
+      },
+      {
+        "evidence": null,
+        "name": "architecture_specific_predicate_encoding_bound",
+        "satisfied": false
+      },
+      {
+        "evidence": null,
+        "name": "one_predicate_dynamic_truth_table_complete",
+        "satisfied": false
+      },
+      {
+        "evidence": null,
+        "name": "two_predicate_dynamic_truth_table_complete",
+        "satisfied": false
+      },
+      {
+        "evidence": null,
+        "name": "low_high_recomposition_validated",
+        "satisfied": false
+      },
+      {
+        "evidence": null,
+        "name": "independent_reference_validated",
+        "satisfied": false
+      },
+      {
+        "evidence": null,
+        "name": "predicate_negation_semantics_validated",
+        "satisfied": false
+      }
+    ],
+    "scope": "Architecture-specific evidence gate for activating proposed SASS carry equations; pair identity alone is insufficient.",
+    "unsatisfied_requirements": [
+      "authoritative_instruction_semantics_bound",
+      "architecture_specific_predicate_encoding_bound",
+      "one_predicate_dynamic_truth_table_complete",
+      "two_predicate_dynamic_truth_table_complete",
+      "low_high_recomposition_validated",
+      "independent_reference_validated",
+      "predicate_negation_semantics_validated"
+    ]
+  },
+  "carry_semantics_qualification_gate_established": true,
+  "carry_semantics_qualified": false,
+  "closed_supported_formulas": 0,
+  "closed_supported_sass_formulas_established": false,
+  "cubin_sha256": "5a3ed505e5a4be7556d7656f926d0bbed2a31cb78cf953a9aa79172314fd9a45",
+  "dynamic_carry_observations_bound": false,
+  "expression_call_string_depth_overflow_free": false,
+  "expression_opcode_semantics": {
+    "conditional_opcode_obligations": [
+      {
+        "obligation_names": [
+          "lop3_lut_0x96_is_three_input_xor"
+        ],
+        "opcode": "LOP3.LUT",
+        "operand_literal": "0x96"
+      },
+      {
+        "obligation_names": [
+          "lop3_lut_0xe8_is_three_input_majority"
+        ],
+        "opcode": "LOP3.LUT",
+        "operand_literal": "0xe8"
+      }
+    ],
+    "constant_load_opcodes": [
+      "ULDC",
+      "ULDC.64",
+      "ULDC.U8"
+    ],
+    "exact_opcode_obligations": {
+      "IADD3": [
+        "iadd3_matches_ripple_carry_sum"
+      ],
+      "IMAD": [
+        "imad_matches_shift_add_multiply_accumulate"
+      ],
+      "IMAD.IADD": [
+        "imad_iadd_and_u32_share_modular_multiply_add_core"
+      ],
+      "IMAD.U32": [
+        "imad_iadd_and_u32_share_modular_multiply_add_core"
+      ],
+      "IMAD.WIDE": [
+        "imad_wide_signed_matches_twos_complement_shift_add_product",
+        "imad_wide_signed_full_32x32_to_64_definition_instance"
+      ],
+      "IMAD.WIDE.U32": [
+        "imad_wide_unsigned_matches_shift_add_widened_product",
+        "imad_wide_unsigned_full_32x32_to_64_definition_instance"
+      ],
+      "MOV": [
+        "mov_is_identity"
+      ],
+      "R2UR": [
+        "register_transfer_shares_proposed_bit_copy_equation",
+        "register_transfer_full_32bit_definition_instance"
+      ],
+      "S2R": [
+        "register_transfer_shares_proposed_bit_copy_equation",
+        "register_transfer_full_32bit_definition_instance"
+      ],
+      "S2UR": [
+        "register_transfer_shares_proposed_bit_copy_equation",
+        "register_transfer_full_32bit_definition_instance"
+      ],
+      "UIADD3": [
+        "uniform_iadd3_matches_ripple_carry_sum",
+        "uniform_iadd3_full_32bit_definition_instance"
+      ],
+      "UIMAD": [
+        "uniform_imad_matches_shift_add_multiply_accumulate",
+        "uniform_imad_full_32bit_definition_instance"
+      ],
+      "UIMAD.WIDE": [
+        "imad_wide_signed_matches_twos_complement_shift_add_product",
+        "imad_wide_signed_full_32x32_to_64_definition_instance"
+      ],
+      "UIMAD.WIDE.U32": [
+        "imad_wide_unsigned_matches_shift_add_widened_product",
+        "imad_wide_unsigned_full_32x32_to_64_definition_instance"
+      ],
+      "ULDC": [
+        "uldc_matches_little_endian_constant_memory_read"
+      ],
+      "ULDC.64": [
+        "uldc64_matches_little_endian_constant_memory_read"
+      ],
+      "ULDC.U8": [
+        "uldc_u8_matches_little_endian_constant_memory_read"
+      ],
+      "UMOV": [
+        "uniform_move_shares_proposed_identity_equation"
+      ]
+    },
+    "exact_opcode_operand_counts": {
+      "IADD3": 4,
+      "IMAD": 4,
+      "IMAD.IADD": 4,
+      "IMAD.U32": 4,
+      "IMAD.WIDE": 4,
+      "IMAD.WIDE.U32": 4,
+      "MOV": 2,
+      "R2UR": 2,
+      "S2R": 2,
+      "S2UR": 2,
+      "UIADD3": 4,
+      "UIMAD": 4,
+      "UIMAD.WIDE": 4,
+      "UIMAD.WIDE.U32": 4,
+      "ULDC": 2,
+      "ULDC.64": 2,
+      "ULDC.U8": 2,
+      "UMOV": 2
+    },
+    "obligations": [
+      {
+        "name": "iadd3_matches_ripple_carry_sum",
+        "proof_record_sha256": "2b97c9e4a86708f41f16180ebc373db81d03fd9ab7215b8de034a3e919b2166d",
+        "proved": true,
+        "scope": {
+          "flags": "carry and predicate outputs excluded",
+          "input": "all triples of 8-bit values",
+          "opcode": "IADD3"
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "imad_iadd_and_u32_share_modular_multiply_add_core",
+        "proof_record_sha256": "ba88b0740d7746800cbf4b60cca0452d6cc0a887756c173cc44d941f17e906f0",
+        "proved": true,
+        "scope": {
+          "boundary": "Core low-word equation only; high-word, carry, sign-extension, and modifiers are excluded.",
+          "input": "all triples of 8-bit values",
+          "opcodes": [
+            "IMAD.IADD",
+            "IMAD.U32"
+          ]
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "imad_matches_shift_add_multiply_accumulate",
+        "proof_record_sha256": "6000c4679c12fb5fab48e821fa4177022658fc6d47a583ce6cba231238239488",
+        "proved": true,
+        "scope": {
+          "flags": "base modular form only",
+          "input": "all triples of 8-bit unsigned values",
+          "opcode": "IMAD"
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "imad_wide_signed_full_32x32_to_64_definition_instance",
+        "proof_record_sha256": "83551d58d3367ca02f9f2d5f5c28ba2b35acf7407e3134cfc301bc41672d175d",
+        "proved": true,
+        "scope": {
+          "boundary": "Carry outputs, register pairing/encoding, modifiers, uniformity, and hardware behavior excluded.",
+          "input": "all 32-bit two's-complement factors and 64-bit addends",
+          "modeled_widths": {
+            "factor_bits": 32,
+            "result_bits": 64
+          },
+          "opcodes": [
+            "IMAD.WIDE",
+            "UIMAD.WIDE"
+          ],
+          "proof_strength": "Full-width definitional instance of the proposed equation; not an independent circuit reference."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "imad_wide_signed_matches_twos_complement_shift_add_product",
+        "proof_record_sha256": "ca5a71aabcf2cac165037a1091b73b99034dc590fbebb961c0f4ebefa7776370",
+        "proved": true,
+        "scope": {
+          "boundary": "Reduced-width proposed signed multiply-add equation; unsigned forms, carry modifiers, register pairing, and hardware behavior excluded.",
+          "input": "all pairs of 8-bit two's-complement factors and 16-bit addends",
+          "opcodes": [
+            "IMAD.WIDE",
+            "UIMAD.WIDE"
+          ],
+          "proof_strength": "Independent reduced-width two's-complement magnitude/shift-add reference."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "imad_wide_unsigned_full_32x32_to_64_definition_instance",
+        "proof_record_sha256": "61ed514f7df2e55dee8228fc1af3e3ffd4d4a864effbaf345f9b8998f6c569fc",
+        "proved": true,
+        "scope": {
+          "boundary": "Carry outputs, register pairing/encoding, modifiers, uniformity, and hardware behavior excluded.",
+          "input": "all 32-bit unsigned factors and 64-bit addends",
+          "modeled_widths": {
+            "factor_bits": 32,
+            "result_bits": 64
+          },
+          "opcodes": [
+            "IMAD.WIDE.U32",
+            "UIMAD.WIDE.U32"
+          ],
+          "proof_strength": "Full-width definitional instance of the proposed equation; not an independent circuit reference."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "imad_wide_unsigned_matches_shift_add_widened_product",
+        "proof_record_sha256": "c64dc334d2b7db774affd170121543bc4f2dd591cec47fd3697d19f2e7f89526",
+        "proved": true,
+        "scope": {
+          "boundary": "Reduced-width proposed unsigned multiply-add equation; signed forms, carry modifiers, register pairing, and hardware behavior excluded.",
+          "input": "all pairs of 8-bit unsigned factors and 16-bit addends",
+          "opcodes": [
+            "IMAD.WIDE.U32",
+            "UIMAD.WIDE.U32"
+          ],
+          "proof_strength": "Independent reduced-width shift-add reference."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "lop3_lut_0x96_is_three_input_xor",
+        "proof_record_sha256": "98f6dc300865b501ceecfc45c22977e53691756eb9647e3acdb9a1a63fd295c2",
+        "proved": true,
+        "scope": {
+          "extension": "bitwise and therefore width-independent",
+          "input": "all triples of 8-bit values",
+          "lut": "0x96",
+          "opcode": "LOP3.LUT"
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "lop3_lut_0xe8_is_three_input_majority",
+        "proof_record_sha256": "43b085d6a7023642949dbbb331fe10d606554c24987d46bb3b4d76462c22b5aa",
+        "proved": true,
+        "scope": {
+          "extension": "bitwise and therefore width-independent",
+          "input": "all triples of 8-bit values",
+          "lut": "0xe8",
+          "opcode": "LOP3.LUT"
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "mov_is_identity",
+        "proof_record_sha256": "317b21a2c8e813e97ebb1d394f7db637e3164dd17c8b478428a519a00298753c",
+        "proved": true,
+        "scope": {
+          "input": "all 8-bit values",
+          "opcode": "MOV"
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "register_transfer_full_32bit_definition_instance",
+        "proof_record_sha256": "15d30311a811f98d3cadec593a2df413185d3b1aea5486b58ea55cdd7b15e751",
+        "proved": true,
+        "scope": {
+          "boundary": "Special-register values, destination selection, width encoding, modifiers, uniformity, and hardware behavior are excluded.",
+          "input": "all 32-bit abstract source values",
+          "modeled_widths": {
+            "result_bits": 32,
+            "source_bits": 32
+          },
+          "opcodes": [
+            "S2R",
+            "S2UR",
+            "R2UR"
+          ],
+          "premise": "The selected transfer forms preserve the modeled source bits; special-register acquisition, register-file selection, and uniform behavior are excluded.",
+          "proof_strength": "Full-width definitional instance of the proposed equation; not an independent transfer or hardware reference."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "register_transfer_shares_proposed_bit_copy_equation",
+        "proof_record_sha256": "1e21a529d05e421b8b9b9fbcb1eb01b7c74a7ebf534f8b7699c97d01d297e157",
+        "proved": true,
+        "scope": {
+          "boundary": "Special-register values, destination selection, width encoding, modifiers, uniformity, and hardware behavior are excluded.",
+          "input": "all 8-bit abstract source values",
+          "opcodes": [
+            "S2R",
+            "S2UR",
+            "R2UR"
+          ],
+          "premise": "The selected transfer forms preserve the modeled source bits; special-register acquisition, register-file selection, and uniform behavior are excluded.",
+          "proof_strength": "Reduced-width identity within the proposed equation."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "uldc64_matches_little_endian_constant_memory_read",
+        "proof_record_sha256": "30134d0970f0e0165b4b5136759d81682b2492e9820b2e982ef21c92eed0254a",
+        "proved": true,
+        "scope": {
+          "boundary": "Proposed 64-bit little-endian read only; constant-bank selection, alignment, faults, caching, register-pair placement and encoding, and hardware behavior excluded.",
+          "input": "all 8-bit abstract addresses and byte-array constant memories",
+          "modeled_widths": {
+            "result_bits": 64
+          },
+          "opcode": "ULDC.64",
+          "proof_strength": "Width-specific definitional identity within the proposed byte-array equation."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "uldc_matches_little_endian_constant_memory_read",
+        "proof_record_sha256": "661635ecd5756ad22460ba44bafd86beea90436e22fbe26d297fad72103042f3",
+        "proved": true,
+        "scope": {
+          "boundary": "Proposed 32-bit little-endian read only; constant-bank selection, alignment, faults, caching, register extension, and hardware behavior excluded.",
+          "input": "all 8-bit abstract addresses and byte-array constant memories",
+          "modeled_widths": {
+            "result_bits": 32
+          },
+          "opcode": "ULDC",
+          "proof_strength": "Width-specific definitional identity within the proposed byte-array equation."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "uldc_u8_matches_little_endian_constant_memory_read",
+        "proof_record_sha256": "688f6dfe2815d4a501d779512bbc315b18dd4f6cc7fc75fc64cdb162f4e4a0fc",
+        "proved": true,
+        "scope": {
+          "boundary": "Proposed 8-bit little-endian read only; constant-bank selection, alignment, faults, caching, register extension, and hardware behavior excluded.",
+          "input": "all 8-bit abstract addresses and byte-array constant memories",
+          "modeled_widths": {
+            "result_bits": 8
+          },
+          "opcode": "ULDC.U8",
+          "proof_strength": "Width-specific definitional identity within the proposed byte-array equation."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "uniform_iadd3_full_32bit_definition_instance",
+        "proof_record_sha256": "ded53ff66e1c23eb1085466008e89279e11df4c6e66a28a73e5c41f8338ece2e",
+        "proved": true,
+        "scope": {
+          "boundary": "Only the four-operand value form is modeled; carry and predicate outputs, .X forms, modifiers, uniformity, and hardware behavior are excluded.",
+          "input": "all triples of 32-bit values",
+          "modeled_widths": {
+            "operand_bits": 32,
+            "result_bits": 32
+          },
+          "opcode": "UIADD3",
+          "premise": "IADD3 and UIADD3 share the modeled low-word arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+          "proof_strength": "Full-width definitional instance of the proposed equation; not an independent circuit reference."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "uniform_iadd3_matches_ripple_carry_sum",
+        "proof_record_sha256": "c0c2360502f195ee95573a79c02e5024cd510783deff8aad33e4bbc218e0740b",
+        "proved": true,
+        "scope": {
+          "boundary": "Only the four-operand value form is modeled; carry and predicate outputs, .X forms, modifiers, uniformity, and hardware behavior are excluded.",
+          "input": "all triples of 8-bit values",
+          "opcode": "UIADD3",
+          "premise": "IADD3 and UIADD3 share the modeled low-word arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+          "proof_strength": "Independent reduced-width ripple-carry reference."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "uniform_imad_full_32bit_definition_instance",
+        "proof_record_sha256": "bab60658018ee02009aa7a56712ab826162dff2dc5705d53dbfe0af882eb2e11",
+        "proved": true,
+        "scope": {
+          "boundary": "Only the four-operand low-word form is modeled; carry, high-word, signedness modifiers, uniformity, and hardware behavior are excluded.",
+          "input": "all triples of 32-bit values under low-word modular arithmetic",
+          "modeled_widths": {
+            "operand_bits": 32,
+            "result_bits": 32
+          },
+          "opcode": "UIMAD",
+          "premise": "IMAD and UIMAD share the modeled low-word arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+          "proof_strength": "Full-width definitional instance of the proposed equation; not an independent circuit reference."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "uniform_imad_matches_shift_add_multiply_accumulate",
+        "proof_record_sha256": "d9dc1a25534f28983118004bfaa2f0e0e2051f2ff70622e21c840638fa5bf567",
+        "proved": true,
+        "scope": {
+          "boundary": "Only the four-operand low-word form is modeled; carry, high-word, signedness modifiers, uniformity, and hardware behavior are excluded.",
+          "input": "all triples of 8-bit unsigned values",
+          "opcode": "UIMAD",
+          "premise": "IMAD and UIMAD share the modeled low-word arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+          "proof_strength": "Independent reduced-width shift-add reference."
+        },
+        "solver_result": "unsat"
+      },
+      {
+        "name": "uniform_move_shares_proposed_identity_equation",
+        "proof_record_sha256": "2f7dbede3266023413cddee053d3ae67139d8c401f25b5191e4406f4361ef3f3",
+        "proved": true,
+        "scope": {
+          "boundary": "Register selection, width encoding, modifiers, uniformity, and hardware behavior are excluded.",
+          "input": "all 8-bit values",
+          "opcode": "UMOV",
+          "premise": "MOV and UMOV share the modeled value equation; uniform-register selection and warp-uniform behavior are excluded.",
+          "proof_strength": "Reduced-width identity within the proposed equation."
+        },
+        "solver_result": "unsat"
+      }
+    ],
+    "registry_version": 1,
+    "sass_semantics_certificate_sha256": "6c463440e34c600f2d8159829b0e400fd856a92fc610981d7ebb81ad85d1ba56",
+    "snapshot_sha256": "9def9b4824336a6e6b0ff020dbee0cfd501b494ef4174cd05b01d41e84ef9771",
+    "transfer_value_opcodes": [
+      "R2UR",
+      "S2R",
+      "S2UR"
+    ],
+    "uniform_value_opcodes": [
+      "UIADD3",
+      "UIMAD",
+      "UIMAD.WIDE",
+      "UIMAD.WIDE.U32",
+      "UMOV"
+    ]
+  },
+  "expression_reaching_definition_summary": {
+    "abstracted_call_overflow_count": 12,
+    "ambiguous_reaching_definition_nodes": 250,
+    "call_context_count": 855,
+    "call_overflow_abstraction": "Drop oldest return site and retain the newest at the fixed depth.",
+    "context_transition_count": 15039,
+    "cyclic_reaching_definition_nodes": 65,
+    "entry_predicate_nodes": 4,
+    "fixed_point_context_iterations": 10675,
+    "launch_domain_bound_special_register_nodes": 5,
+    "maximum_call_depth": 4,
+    "maximum_observed_call_depth": 4,
+    "predicate_definition_nodes": 211,
+    "predicate_join_nodes": 20,
+    "predicate_source_edges": 274,
+    "reachable_basic_block_count": 161,
+    "reachable_instruction_count": 3570,
+    "special_register_nodes": 5,
+    "unresolved_return_context_count": 0
+  },
+  "hardware_instruction_semantics_established": false,
+  "kernel_memory_safety_established": false,
+  "kernel_name": "_Z43fmha_cutlassF_bf16_aligned_32x128_gmem_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass10bfloat16_tENS1_4arch4Sm80ELb1ELi32ELi128ELi65536ELb1ELb1EE6ParamsE",
+  "launch_coordinate_domains": {
+    "block_size": [
+      32,
+      4,
+      1
+    ],
+    "dimension_products_match_reported_metrics": true,
+    "domain_sha256": "71b9290ba82db9bcf0ea2103147941e93cd5a01c9a2e1828ae12fd7978db74ed",
+    "grid_size": [
+      1,
+      4,
+      1
+    ],
+    "nsight_certificate_sha256": "519ab0dd02f00ed10d1e466587ffbd0c832d1e0795aa0d6daba258956c792ccb",
+    "registers": {
+      "SR_CTAID.X": {
+        "axis": "X",
+        "bit_width": 32,
+        "coordinate_correspondence_established": false,
+        "hardware_acquisition_established": false,
+        "launch_dimension": "grid_size",
+        "maximum_exclusive": 1,
+        "minimum_inclusive": 0,
+        "symbolic": true
+      },
+      "SR_CTAID.Y": {
+        "axis": "Y",
+        "bit_width": 32,
+        "coordinate_correspondence_established": false,
+        "hardware_acquisition_established": false,
+        "launch_dimension": "grid_size",
+        "maximum_exclusive": 4,
+        "minimum_inclusive": 0,
+        "symbolic": true
+      },
+      "SR_CTAID.Z": {
+        "axis": "Z",
+        "bit_width": 32,
+        "coordinate_correspondence_established": false,
+        "hardware_acquisition_established": false,
+        "launch_dimension": "grid_size",
+        "maximum_exclusive": 1,
+        "minimum_inclusive": 0,
+        "symbolic": true
+      },
+      "SR_TID.X": {
+        "axis": "X",
+        "bit_width": 32,
+        "coordinate_correspondence_established": false,
+        "hardware_acquisition_established": false,
+        "launch_dimension": "block_size",
+        "maximum_exclusive": 32,
+        "minimum_inclusive": 0,
+        "symbolic": true
+      },
+      "SR_TID.Y": {
+        "axis": "Y",
+        "bit_width": 32,
+        "coordinate_correspondence_established": false,
+        "hardware_acquisition_established": false,
+        "launch_dimension": "block_size",
+        "maximum_exclusive": 4,
+        "minimum_inclusive": 0,
+        "symbolic": true
+      },
+      "SR_TID.Z": {
+        "axis": "Z",
+        "bit_width": 32,
+        "coordinate_correspondence_established": false,
+        "hardware_acquisition_established": false,
+        "launch_dimension": "block_size",
+        "maximum_exclusive": 1,
+        "minimum_inclusive": 0,
+        "symbolic": true
+      }
+    },
+    "reported_block_volume": 128,
+    "reported_grid_volume": 4,
+    "scope": "Launch-coordinate domain assumptions derived from retained Nsight grid/block dimensions; SR naming correspondence, runtime values, and hardware acquisition are not established."
+  },
+  "local_proposed_operator_lowering_equivalence_established": true,
+  "logical_bounds_certificate_sha256": "48be34084e4bd8c4615805014846ae1c4475855395d3c10845885fd04f39dcfe",
+  "nsight_certificate_sha256": "519ab0dd02f00ed10d1e466587ffbd0c832d1e0795aa0d6daba258956c792ccb",
+  "partial_formula_interval_analysis_established": true,
+  "partial_formula_ordered_operands_preserved": true,
+  "partial_formula_well_typed": true,
+  "partial_proposed_symbolic_formulas_established": true,
+  "predicate_carry_equations_established": false,
+  "predicate_hardware_semantics_established": false,
+  "predicate_producer_consumer_dependencies_established": true,
+  "predicate_values_established": false,
+  "proof_premises_established_for_bound_instructions": false,
+  "proposed_semantics_proof_bindings_established": true,
+  "root_carry_arithmetic_established": false,
+  "root_opaque_blocker_frontiers_established": true,
+  "root_predicate_pair_bindings_established": true,
+  "root_predicate_pair_encoding_established": false,
+  "sass_canonical_sha256": "8447c46a0713e2d64a850dc05c9a284f4b7611d41f57f16570a2e31c9a339841",
+  "sass_effective_address_bounds_established": false,
+  "sass_effective_address_formula_bound": false,
+  "sass_memory_certificate_sha256": "0af4d01c4aa68014868fd020002982c8bf711699c1df2a4110d30d4c9bc2040b",
+  "sass_semantics_certificate_sha256": "6c463440e34c600f2d8159829b0e400fd856a92fc610981d7ebb81ad85d1ba56",
+  "sass_to_logical_stride_correspondence_established": false,
+  "scope": "One hash-consed bounded-call-string reaching-definition address-expression DAG selected per target field; selected instruction nodes bind exact opcode and retained operand text to proved records in the proposed SASS-semantics certificate. Typed partial formulas retain conservative unsigned interval records, with launch dimensions used only as symbolic assumptions. SR naming correspondence, concrete values, acquisition semantics, hardware behavior, closed formulas, effective-address bounds, and logical correspondence are not established. Ambiguous joins, cyclic definitions, unsupported operations, and entry registers remain explicit.",
+  "selected_sass_address_expression_dags_established": true,
+  "selections": [
+    {
+      "access_class": "candidate_read",
+      "address_registers": [
+        "R88",
+        "R89"
+      ],
+      "ambiguous_reaching_definition_node_count": 5,
+      "available": true,
+      "available_call_context_count": 5,
+      "closed_supported_formula": false,
+      "coordinate_special_register_leaf_count": 5,
+      "cyclic_reaching_definition_node_count": 0,
+      "entry_predicate_leaf_count": 0,
+      "expression_graph_sha256": "60d30ee8d3553a742fcd8a40f8b4fca922e0314de8258072775868d71f415a16",
+      "field": "query_ptr",
+      "instruction_definition_node_count": 70,
+      "instruction_offset": 8432,
+      "launch_domain_bound_special_register_leaf_count": 5,
+      "memory_opcode": "LDGSTS.E.BYPASS.LTC128B.128",
+      "memory_space": "global",
+      "node_count": 150,
+      "partial_formula_all_local_lowering_obligations_proved": true,
+      "partial_formula_all_opaque_label_histogram": {
+        "IMAD.IADD": 2,
+        "IMAD.SHL.U32": 2,
+        "LDG.E": 1,
+        "LEA": 2,
+        "LEA.HI": 2,
+        "LEA.HI.SX32": 1,
+        "LEA.HI.X": 1,
+        "LOP3.LUT": 2,
+        "PRMT": 1,
+        "SHF.R.S32.HI": 4,
+        "UIADD3": 2,
+        "UIADD3.X": 1,
+        "ULEA": 4,
+        "ULEA.HI.X": 2,
+        "USHF.L.U32": 1,
+        "USHF.R.S32.HI": 2,
+        "opaque_join": 5,
+        "opaque_operand:constant_memory": 1,
+        "opaque_operand:unsupported": 3,
+        "opaque_symbol:SR_CTAID.X": 1,
+        "opaque_symbol:SR_CTAID.Y": 1,
+        "opaque_symbol:SR_CTAID.Z": 1,
+        "opaque_symbol:SR_TID.X": 1,
+        "opaque_symbol:SR_TID.Y": 1,
+        "unmodeled_bvneg": 2,
+        "unmodeled_register_pair_concatenation": 2,
+        "unmodeled_register_pair_projection": 13
+      },
+      "partial_formula_all_root_intervals_full_width_unknown": true,
+      "partial_formula_all_roots_blocked": true,
+      "partial_formula_analysis_sha256": "10a2c5eda959891771387aed0859502f41f09466ceb23e8fe0229d27e7cea474",
+      "partial_formula_assumption_bounded_interval_node_count": 11,
+      "partial_formula_assumption_conditioned_nontrivial_root_interval_count": 0,
+      "partial_formula_blocker_analysis_sha256": "85898e56039702dbe4aebcc308553518ff8782b189350925d53992dc0d5e48b9",
+      "partial_formula_bounded_interval_node_count": 24,
+      "partial_formula_closed": false,
+      "partial_formula_exact_interval_node_count": 18,
+      "partial_formula_interval_analysis_sha256": "5aa7501ed7c24185c0b69e0cd8e4deb169110bae9ea636a7786db761bf5bcdd9",
+      "partial_formula_launch_domain_assumption_count": 10,
+      "partial_formula_local_lowering_obligation_count": 21,
+      "partial_formula_lowered_operation_node_count": 21,
+      "partial_formula_node_count": 94,
+      "partial_formula_opaque_node_count": 61,
+      "partial_formula_root_blocker_frontier": [
+        {
+          "argument_count": 3,
+          "blocker_sha256": "623132672708444fe7465319a7ecf82a95c7bb0de154678584eba7ac9053450a",
+          "depth": 0,
+          "expression_node_sha256": "b68233ba17436e8670d8a8abbc04f4290cfebf2e825b52dfc2e5337ff99a989a",
+          "formula_node_sha256": "ffcb259c01e234c0aa8268dbee2034e3db74bc1a7b980d4915435c4e9e562caa",
+          "kind": "opaque_operation",
+          "label": "LEA",
+          "root_formula_node_sha256": "ffcb259c01e234c0aa8268dbee2034e3db74bc1a7b980d4915435c4e9e562caa",
+          "root_index": 0,
+          "width_bits": 32
+        },
+        {
+          "argument_count": 5,
+          "blocker_sha256": "ae7c1ede1b870e4a0bc08e6b071fca1bf96173fc127dcff6479461e2d54d272f",
+          "depth": 0,
+          "expression_node_sha256": "859c93b8efdb827fd8116da0173acd4d6851aceac08a9daf38b4ab1761871e97",
+          "formula_node_sha256": "a565ba41bf46d1eb211d9a980a5697cdb4c6021cd860d46eb7322ecd6898caec",
+          "kind": "opaque_operation",
+          "label": "LEA.HI.X",
+          "root_formula_node_sha256": "a565ba41bf46d1eb211d9a980a5697cdb4c6021cd860d46eb7322ecd6898caec",
+          "root_index": 1,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_frontier_blocker_count": 2,
+      "partial_formula_root_intervals": [
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "ffcb259c01e234c0aa8268dbee2034e3db74bc1a7b980d4915435c4e9e562caa",
+          "full_width_unknown": true,
+          "interval_sha256": "30a1ab4459fbcea12b8d53c221a36d83347de2b58ea439367d17cff6a8a83202",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        },
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "a565ba41bf46d1eb211d9a980a5697cdb4c6021cd860d46eb7322ecd6898caec",
+          "full_width_unknown": true,
+          "interval_sha256": "c0c2e05dff59a39c4a39c90a5f5473bd3c3192d2e86355bacfb5e5fe2f803db4",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_nodes": [
+        "ffcb259c01e234c0aa8268dbee2034e3db74bc1a7b980d4915435c4e9e562caa",
+        "a565ba41bf46d1eb211d9a980a5697cdb4c6021cd860d46eb7322ecd6898caec"
+      ],
+      "partial_formula_sha256": "f39fd25b270766010304656fb80ef8d7c631d4cf55ec736d3b7a79671c75cdef",
+      "partial_formula_translated_root_count": 2,
+      "partial_formula_well_typed": true,
+      "predicate_definition_node_count": 5,
+      "predicate_join_node_count": 0,
+      "predicate_source_edge_count": 5,
+      "proof_backed_instruction_node_count": 35,
+      "referenced_semantics_obligations": [
+        "imad_iadd_and_u32_share_modular_multiply_add_core",
+        "imad_matches_shift_add_multiply_accumulate",
+        "imad_wide_signed_full_32x32_to_64_definition_instance",
+        "imad_wide_signed_matches_twos_complement_shift_add_product",
+        "imad_wide_unsigned_full_32x32_to_64_definition_instance",
+        "imad_wide_unsigned_matches_shift_add_widened_product",
+        "mov_is_identity",
+        "register_transfer_full_32bit_definition_instance",
+        "register_transfer_shares_proposed_bit_copy_equation",
+        "uldc64_matches_little_endian_constant_memory_read",
+        "uldc_matches_little_endian_constant_memory_read",
+        "uniform_iadd3_full_32bit_definition_instance",
+        "uniform_iadd3_matches_ripple_carry_sum",
+        "uniform_imad_full_32bit_definition_instance",
+        "uniform_imad_matches_shift_add_multiply_accumulate",
+        "uniform_move_shares_proposed_identity_equation"
+      ],
+      "represented_parameter_fields": [
+        "q_strideB",
+        "q_strideH",
+        "q_strideM",
+        "query_ptr",
+        "seqstart_q_ptr"
+      ],
+      "root_nodes": [
+        "9d34d9446aa27299b5d3b2b0595c255774c469eb1f6e74dd796f8867a49caf86",
+        "5f84939b1923d5104af694d46c7dc095392c9f4845173d98d194e4364deb2b69"
+      ],
+      "root_predicate_pair_binding": {
+        "available": true,
+        "binding_sha256": "c36a1da6aefe9a1ec5fb70bb3a1f5686be5ce20fa62fe927cdbf2d636dd7f796",
+        "carry_arithmetic_established": false,
+        "failure_reasons": [],
+        "field": "query_ptr",
+        "hardware_semantics_established": false,
+        "high_root": {
+          "expression_node_sha256": "859c93b8efdb827fd8116da0173acd4d6851aceac08a9daf38b4ab1761871e97",
+          "formula_node_sha256": "a565ba41bf46d1eb211d9a980a5697cdb4c6021cd860d46eb7322ecd6898caec",
+          "instruction_offset": 6064,
+          "opcode": "LEA.HI.X",
+          "predicate_inputs": [
+            "P0"
+          ]
+        },
+        "low_root": {
+          "expression_node_sha256": "b68233ba17436e8670d8a8abbc04f4290cfebf2e825b52dfc2e5337ff99a989a",
+          "formula_node_sha256": "ffcb259c01e234c0aa8268dbee2034e3db74bc1a7b980d4915435c4e9e562caa",
+          "instruction_offset": 6000,
+          "opcode": "LEA",
+          "predicate_outputs": [
+            "P0"
+          ]
+        },
+        "predicate_bindings": [
+          {
+            "consumer_negated": false,
+            "consumer_source_node_sha256": "390933b442030cbef6ef9a672ade15ae131665bb5363d33fea0e1243d736a5be",
+            "predicate": "P0",
+            "producer_definition_node_sha256": "8e7bf4f62359bc282aef77e03dbd9ec43112ab2d5a5f26e6e34e3cf6a0145a61",
+            "producer_matches_low_root_instruction": true,
+            "producer_output_node_sha256": "390933b442030cbef6ef9a672ade15ae131665bb5363d33fea0e1243d736a5be"
+          }
+        ],
+        "predicate_encoding_established": false,
+        "predicate_identity_set_matches": true,
+        "producer_consumer_order_established": true,
+        "scope": "Exact observed root-pair and one-bit predicate-identity binding only; predicate encoding, carry arithmetic, instruction semantics, and hardware conformance are excluded."
+      },
+      "root_predicate_pair_binding_available": true,
+      "root_predicate_pair_binding_predicate_count": 1,
+      "selected_block_index": 19,
+      "selected_call_stack": [],
+      "selection_criterion": "Fewest aggregate source parameter fields, then lowest instruction offset, then first bounded call context containing the target field.",
+      "special_register_leaf_count": 5,
+      "target_field_represented": true,
+      "unmodeled_instruction_node_count": 35,
+      "unmodeled_opcode_histogram": {
+        "IMAD.IADD": 2,
+        "IMAD.SHL.U32": 2,
+        "LDG.E": 1,
+        "LEA": 2,
+        "LEA.HI": 2,
+        "LEA.HI.SX32": 1,
+        "LEA.HI.X": 1,
+        "LOP3.LUT": 2,
+        "PRMT": 1,
+        "SHF.R.S32.HI": 4,
+        "UIADD3": 4,
+        "UIADD3.X": 2,
+        "ULEA": 4,
+        "ULEA.HI.X": 2,
+        "USHF.L.U32": 2,
+        "USHF.R.S32.HI": 2,
+        "USHF.R.U32.HI": 1
+      },
+      "unsupported_or_entry_node_count": 45
+    },
+    {
+      "access_class": "candidate_read",
+      "address_registers": [
+        "R44",
+        "R45"
+      ],
+      "ambiguous_reaching_definition_node_count": 6,
+      "available": true,
+      "available_call_context_count": 5,
+      "closed_supported_formula": false,
+      "coordinate_special_register_leaf_count": 4,
+      "cyclic_reaching_definition_node_count": 1,
+      "entry_predicate_leaf_count": 0,
+      "expression_graph_sha256": "62532f5457beeed3ac858f7e1fde3e3fd3714445046ce3843c8c9e215a4cd67c",
+      "field": "key_ptr",
+      "instruction_definition_node_count": 78,
+      "instruction_offset": 8512,
+      "launch_domain_bound_special_register_leaf_count": 4,
+      "memory_opcode": "LDGSTS.E.BYPASS.LTC128B.128",
+      "memory_space": "global",
+      "node_count": 167,
+      "partial_formula_all_local_lowering_obligations_proved": true,
+      "partial_formula_all_opaque_label_histogram": {
+        "IADD3": 2,
+        "IMAD.IADD": 2,
+        "IMAD.MOV.U32": 2,
+        "IMAD.SHL.U32": 2,
+        "LDG.E": 1,
+        "LEA": 2,
+        "LEA.HI": 2,
+        "LEA.HI.SX32": 1,
+        "LEA.HI.X": 1,
+        "LEA.HI.X.SX32": 1,
+        "LOP3.LUT": 2,
+        "PRMT": 1,
+        "SHF.R.S32.HI": 5,
+        "ULEA": 4,
+        "ULEA.HI.X": 2,
+        "USHF.R.S32.HI": 2,
+        "opaque_join": 6,
+        "opaque_leaf:cyclic_reaching_definition": 1,
+        "opaque_operand:constant_memory": 2,
+        "opaque_operand:unsupported": 2,
+        "opaque_symbol:SR_CTAID.Y": 1,
+        "opaque_symbol:SR_CTAID.Z": 1,
+        "opaque_symbol:SR_TID.X": 1,
+        "opaque_symbol:SR_TID.Y": 1,
+        "unmodeled_bvneg": 2,
+        "unmodeled_register_pair_concatenation": 2,
+        "unmodeled_register_pair_projection": 14
+      },
+      "partial_formula_all_root_intervals_full_width_unknown": true,
+      "partial_formula_all_roots_blocked": true,
+      "partial_formula_analysis_sha256": "823d729a1d6a6363582001a9a8a99faf5a845e7869dfa743c42f54ba433520e1",
+      "partial_formula_assumption_bounded_interval_node_count": 9,
+      "partial_formula_assumption_conditioned_nontrivial_root_interval_count": 0,
+      "partial_formula_blocker_analysis_sha256": "25a0fe7113b21c45d93de62c52d7c0d3cf3ee8d98c8e7a78623d4d9b60bf46b2",
+      "partial_formula_bounded_interval_node_count": 24,
+      "partial_formula_closed": false,
+      "partial_formula_exact_interval_node_count": 18,
+      "partial_formula_interval_analysis_sha256": "c782d02d2906a3e8df9ee163b574676df6a7f012b5395a79439736476a04e6f1",
+      "partial_formula_launch_domain_assumption_count": 8,
+      "partial_formula_local_lowering_obligation_count": 27,
+      "partial_formula_lowered_operation_node_count": 27,
+      "partial_formula_node_count": 106,
+      "partial_formula_opaque_node_count": 65,
+      "partial_formula_root_blocker_frontier": [
+        {
+          "argument_count": 3,
+          "blocker_sha256": "a4120b3fc0879d648587f5ea3c4aec115faad25884f088ada73f1c6dae1cec0c",
+          "depth": 0,
+          "expression_node_sha256": "75c7b6cde496c363ad359c2c43b277bad5863b7b7452005eb258760d788c1cea",
+          "formula_node_sha256": "adcc45f6ec47e5dcb7b10c44bef33de12a4a5402444bec9d7c92760533942250",
+          "kind": "opaque_operation",
+          "label": "LEA",
+          "root_formula_node_sha256": "adcc45f6ec47e5dcb7b10c44bef33de12a4a5402444bec9d7c92760533942250",
+          "root_index": 0,
+          "width_bits": 32
+        },
+        {
+          "argument_count": 5,
+          "blocker_sha256": "71d4f7886072bfcee20644594b0346b062ea7cf8425c16d8b97175aa30c6a1c8",
+          "depth": 0,
+          "expression_node_sha256": "a2de3d529280c7a8ab43ddf14fb97089cf34236ee39644cafbed15911e69f30c",
+          "formula_node_sha256": "a25b8e2ba01e88fe41b17b53078c5f220af9438a66fbb2bfbcdc79a3e36641ab",
+          "kind": "opaque_operation",
+          "label": "LEA.HI.X",
+          "root_formula_node_sha256": "a25b8e2ba01e88fe41b17b53078c5f220af9438a66fbb2bfbcdc79a3e36641ab",
+          "root_index": 1,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_frontier_blocker_count": 2,
+      "partial_formula_root_intervals": [
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "adcc45f6ec47e5dcb7b10c44bef33de12a4a5402444bec9d7c92760533942250",
+          "full_width_unknown": true,
+          "interval_sha256": "0efaf99aba2f7c496583c273a042157f76756524fcc984edf03cf94b6565c155",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        },
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "a25b8e2ba01e88fe41b17b53078c5f220af9438a66fbb2bfbcdc79a3e36641ab",
+          "full_width_unknown": true,
+          "interval_sha256": "88e46653fece265d76c7697fef2e8b4bc81b594dec8af1fd78a8525dff838dfc",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_nodes": [
+        "adcc45f6ec47e5dcb7b10c44bef33de12a4a5402444bec9d7c92760533942250",
+        "a25b8e2ba01e88fe41b17b53078c5f220af9438a66fbb2bfbcdc79a3e36641ab"
+      ],
+      "partial_formula_sha256": "246e6ccde7726af18bb6029fd2bc79a54200d5a4f3b76bf11bd7ea7a970e71f1",
+      "partial_formula_translated_root_count": 2,
+      "partial_formula_well_typed": true,
+      "predicate_definition_node_count": 5,
+      "predicate_join_node_count": 0,
+      "predicate_source_edge_count": 5,
+      "proof_backed_instruction_node_count": 41,
+      "referenced_semantics_obligations": [
+        "imad_iadd_and_u32_share_modular_multiply_add_core",
+        "imad_matches_shift_add_multiply_accumulate",
+        "imad_wide_unsigned_full_32x32_to_64_definition_instance",
+        "imad_wide_unsigned_matches_shift_add_widened_product",
+        "register_transfer_full_32bit_definition_instance",
+        "register_transfer_shares_proposed_bit_copy_equation",
+        "uldc64_matches_little_endian_constant_memory_read",
+        "uldc_matches_little_endian_constant_memory_read",
+        "uniform_iadd3_full_32bit_definition_instance",
+        "uniform_iadd3_matches_ripple_carry_sum",
+        "uniform_imad_full_32bit_definition_instance",
+        "uniform_imad_matches_shift_add_multiply_accumulate",
+        "uniform_move_shares_proposed_identity_equation"
+      ],
+      "represented_parameter_fields": [
+        "k_strideB",
+        "k_strideH",
+        "k_strideM",
+        "key_ptr",
+        "q_strideM",
+        "seqstart_k_ptr"
+      ],
+      "root_nodes": [
+        "b114643cbc38fd11ffe6ff53a6a7649f07bf7a177d631ef809a99cf24f550da4",
+        "81b31f946b5499b6dcd85ac86a69836c27ee9236cdea136bc4ce0afe9d00317b"
+      ],
+      "root_predicate_pair_binding": {
+        "available": true,
+        "binding_sha256": "4a3da4e968de4f99691e093dbdcacb68cdf695906eff89517417fbefdb0b1d49",
+        "carry_arithmetic_established": false,
+        "failure_reasons": [],
+        "field": "key_ptr",
+        "hardware_semantics_established": false,
+        "high_root": {
+          "expression_node_sha256": "a2de3d529280c7a8ab43ddf14fb97089cf34236ee39644cafbed15911e69f30c",
+          "formula_node_sha256": "a25b8e2ba01e88fe41b17b53078c5f220af9438a66fbb2bfbcdc79a3e36641ab",
+          "instruction_offset": 8128,
+          "opcode": "LEA.HI.X",
+          "predicate_inputs": [
+            "P3"
+          ]
+        },
+        "low_root": {
+          "expression_node_sha256": "75c7b6cde496c363ad359c2c43b277bad5863b7b7452005eb258760d788c1cea",
+          "formula_node_sha256": "adcc45f6ec47e5dcb7b10c44bef33de12a4a5402444bec9d7c92760533942250",
+          "instruction_offset": 8096,
+          "opcode": "LEA",
+          "predicate_outputs": [
+            "P3"
+          ]
+        },
+        "predicate_bindings": [
+          {
+            "consumer_negated": false,
+            "consumer_source_node_sha256": "515dd4f2de62a6c5bf2904080d5d7cc76e4b0f775be83c55a4dd07dc53b5ae13",
+            "predicate": "P3",
+            "producer_definition_node_sha256": "003c0b96de4fc7231515a8f039d770886777cf26830c57fe8a9318babbae3943",
+            "producer_matches_low_root_instruction": true,
+            "producer_output_node_sha256": "515dd4f2de62a6c5bf2904080d5d7cc76e4b0f775be83c55a4dd07dc53b5ae13"
+          }
+        ],
+        "predicate_encoding_established": false,
+        "predicate_identity_set_matches": true,
+        "producer_consumer_order_established": true,
+        "scope": "Exact observed root-pair and one-bit predicate-identity binding only; predicate encoding, carry arithmetic, instruction semantics, and hardware conformance are excluded."
+      },
+      "root_predicate_pair_binding_available": true,
+      "root_predicate_pair_binding_predicate_count": 1,
+      "selected_block_index": 19,
+      "selected_call_stack": [],
+      "selection_criterion": "Fewest aggregate source parameter fields, then lowest instruction offset, then first bounded call context containing the target field.",
+      "special_register_leaf_count": 4,
+      "target_field_represented": true,
+      "unmodeled_instruction_node_count": 37,
+      "unmodeled_opcode_histogram": {
+        "IADD3": 2,
+        "IMAD.IADD": 2,
+        "IMAD.MOV.U32": 2,
+        "IMAD.SHL.U32": 2,
+        "LDG.E": 1,
+        "LEA": 2,
+        "LEA.HI": 2,
+        "LEA.HI.SX32": 1,
+        "LEA.HI.X": 1,
+        "LEA.HI.X.SX32": 1,
+        "LOP3.LUT": 2,
+        "PRMT": 1,
+        "SHF.R.S32.HI": 5,
+        "UIADD3": 2,
+        "UIADD3.X": 1,
+        "ULEA": 4,
+        "ULEA.HI.X": 2,
+        "USHF.L.U32": 1,
+        "USHF.R.S32.HI": 2,
+        "USHF.R.U32.HI": 1
+      },
+      "unsupported_or_entry_node_count": 48
+    },
+    {
+      "access_class": "candidate_read",
+      "address_registers": [
+        "R46",
+        "R47"
+      ],
+      "ambiguous_reaching_definition_node_count": 6,
+      "available": true,
+      "available_call_context_count": 5,
+      "closed_supported_formula": false,
+      "coordinate_special_register_leaf_count": 4,
+      "cyclic_reaching_definition_node_count": 1,
+      "entry_predicate_leaf_count": 0,
+      "expression_graph_sha256": "5088bc56bde47ed2c6ca7294e21ef5f1af5253a0aa6030fac22c02fdcd326496",
+      "field": "value_ptr",
+      "instruction_definition_node_count": 76,
+      "instruction_offset": 13792,
+      "launch_domain_bound_special_register_leaf_count": 4,
+      "memory_opcode": "LDGSTS.E.BYPASS.LTC128B.128",
+      "memory_space": "global",
+      "node_count": 163,
+      "partial_formula_all_local_lowering_obligations_proved": true,
+      "partial_formula_all_opaque_label_histogram": {
+        "IADD3": 3,
+        "IADD3.X": 1,
+        "IMAD.IADD": 2,
+        "IMAD.SHL.U32": 2,
+        "LDG.E": 1,
+        "LEA": 2,
+        "LEA.HI": 2,
+        "LEA.HI.SX32": 1,
+        "LEA.HI.X": 1,
+        "LOP3.LUT": 2,
+        "PRMT": 1,
+        "SHF.R.S32.HI": 5,
+        "ULEA": 4,
+        "ULEA.HI.X": 2,
+        "USHF.R.S32.HI": 3,
+        "opaque_join": 6,
+        "opaque_leaf:cyclic_reaching_definition": 1,
+        "opaque_operand:constant_memory": 2,
+        "opaque_operand:unsupported": 2,
+        "opaque_symbol:SR_CTAID.Y": 1,
+        "opaque_symbol:SR_CTAID.Z": 1,
+        "opaque_symbol:SR_TID.X": 1,
+        "opaque_symbol:SR_TID.Y": 1,
+        "unmodeled_bvneg": 2,
+        "unmodeled_register_pair_concatenation": 1,
+        "unmodeled_register_pair_projection": 13
+      },
+      "partial_formula_all_root_intervals_full_width_unknown": true,
+      "partial_formula_all_roots_blocked": true,
+      "partial_formula_analysis_sha256": "92beddea8010b7bae4ef9a2d9c681f70043e44d0c867f7c791d6d272e9c0fcde",
+      "partial_formula_assumption_bounded_interval_node_count": 9,
+      "partial_formula_assumption_conditioned_nontrivial_root_interval_count": 0,
+      "partial_formula_blocker_analysis_sha256": "9ca13b702cdb7f366345457c82ecc8fa951e826ecd82ff0115773eebcbb377f6",
+      "partial_formula_bounded_interval_node_count": 24,
+      "partial_formula_closed": false,
+      "partial_formula_exact_interval_node_count": 17,
+      "partial_formula_interval_analysis_sha256": "0ef5b00ea0fa06ec22af64592614fa7357246d88cdd5af5c45b41797d1e4717b",
+      "partial_formula_launch_domain_assumption_count": 8,
+      "partial_formula_local_lowering_obligation_count": 24,
+      "partial_formula_lowered_operation_node_count": 24,
+      "partial_formula_node_count": 100,
+      "partial_formula_opaque_node_count": 63,
+      "partial_formula_root_blocker_frontier": [
+        {
+          "argument_count": 3,
+          "blocker_sha256": "ab855b7e238f44bd2a085ce30975dc8da0be158d4cae76921f2742d37c5c5ff2",
+          "depth": 0,
+          "expression_node_sha256": "a572f0c07f8438a3f91ea8a0930b2af08970ac447e9199dda5850c0eae65bd9b",
+          "formula_node_sha256": "6adc5d1f835c1aa00f041d5423c1f10f47354916d46af4135f3bb9e77754e999",
+          "kind": "opaque_operation",
+          "label": "LEA",
+          "root_formula_node_sha256": "6adc5d1f835c1aa00f041d5423c1f10f47354916d46af4135f3bb9e77754e999",
+          "root_index": 0,
+          "width_bits": 32
+        },
+        {
+          "argument_count": 5,
+          "blocker_sha256": "3db2ebc39fe468bf5c36b1fe83d5b9f56f4620a68cff3474041535ba844d4c35",
+          "depth": 0,
+          "expression_node_sha256": "ff8e30db473ec0c0f987a71c6ffbbd57deb249b1ecb62933553caea11846cd5f",
+          "formula_node_sha256": "9dce146c0754f1393fbf1dac315796d7ea8e5286a1de6e56a38fed97ba895194",
+          "kind": "opaque_operation",
+          "label": "LEA.HI.X",
+          "root_formula_node_sha256": "9dce146c0754f1393fbf1dac315796d7ea8e5286a1de6e56a38fed97ba895194",
+          "root_index": 1,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_frontier_blocker_count": 2,
+      "partial_formula_root_intervals": [
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "6adc5d1f835c1aa00f041d5423c1f10f47354916d46af4135f3bb9e77754e999",
+          "full_width_unknown": true,
+          "interval_sha256": "b5a96a4af87bf9b8558bbcb57d0f801bd7ffc5ad3f9b8395946eb60ef763ce04",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        },
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "9dce146c0754f1393fbf1dac315796d7ea8e5286a1de6e56a38fed97ba895194",
+          "full_width_unknown": true,
+          "interval_sha256": "8a48e97eb9b9959d13788d4c227c0bc27793c454db83e42ad0fbf8ee3d18bd54",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_nodes": [
+        "6adc5d1f835c1aa00f041d5423c1f10f47354916d46af4135f3bb9e77754e999",
+        "9dce146c0754f1393fbf1dac315796d7ea8e5286a1de6e56a38fed97ba895194"
+      ],
+      "partial_formula_sha256": "8e7a80d1a711285ea862d3cd4feda9d5c57d80b11c9b7d8da7a5690e0dda7203",
+      "partial_formula_translated_root_count": 2,
+      "partial_formula_well_typed": true,
+      "predicate_definition_node_count": 6,
+      "predicate_join_node_count": 0,
+      "predicate_source_edge_count": 6,
+      "proof_backed_instruction_node_count": 39,
+      "referenced_semantics_obligations": [
+        "imad_iadd_and_u32_share_modular_multiply_add_core",
+        "imad_matches_shift_add_multiply_accumulate",
+        "imad_wide_unsigned_full_32x32_to_64_definition_instance",
+        "imad_wide_unsigned_matches_shift_add_widened_product",
+        "register_transfer_full_32bit_definition_instance",
+        "register_transfer_shares_proposed_bit_copy_equation",
+        "uldc64_matches_little_endian_constant_memory_read",
+        "uldc_matches_little_endian_constant_memory_read",
+        "uniform_iadd3_full_32bit_definition_instance",
+        "uniform_iadd3_matches_ripple_carry_sum",
+        "uniform_imad_full_32bit_definition_instance",
+        "uniform_imad_matches_shift_add_multiply_accumulate",
+        "uniform_move_shares_proposed_identity_equation"
+      ],
+      "represented_parameter_fields": [
+        "k_strideH",
+        "seqstart_k_ptr",
+        "v_strideB",
+        "v_strideM",
+        "value_ptr"
+      ],
+      "root_nodes": [
+        "a9e0d1bfd658a6c833b2826aaa13a3ea05efd7b2b78b13923f3c2a195aecbf25",
+        "af86514ec76511afd10cc5349edf8d0f4e8122a12e7b3967d536c8088b303802"
+      ],
+      "root_predicate_pair_binding": {
+        "available": true,
+        "binding_sha256": "452817b1474b65c697cf7edb572a4dae41c8440c6ec8b6ada575341ce47dc0f1",
+        "carry_arithmetic_established": false,
+        "failure_reasons": [],
+        "field": "value_ptr",
+        "hardware_semantics_established": false,
+        "high_root": {
+          "expression_node_sha256": "ff8e30db473ec0c0f987a71c6ffbbd57deb249b1ecb62933553caea11846cd5f",
+          "formula_node_sha256": "9dce146c0754f1393fbf1dac315796d7ea8e5286a1de6e56a38fed97ba895194",
+          "instruction_offset": 13200,
+          "opcode": "LEA.HI.X",
+          "predicate_inputs": [
+            "P6"
+          ]
+        },
+        "low_root": {
+          "expression_node_sha256": "a572f0c07f8438a3f91ea8a0930b2af08970ac447e9199dda5850c0eae65bd9b",
+          "formula_node_sha256": "6adc5d1f835c1aa00f041d5423c1f10f47354916d46af4135f3bb9e77754e999",
+          "instruction_offset": 13136,
+          "opcode": "LEA",
+          "predicate_outputs": [
+            "P6"
+          ]
+        },
+        "predicate_bindings": [
+          {
+            "consumer_negated": false,
+            "consumer_source_node_sha256": "a25cbf574d6949c02756816c15a1eb2a1bc807d0dcc8e7f9f88daeba9e22638b",
+            "predicate": "P6",
+            "producer_definition_node_sha256": "b82a51e96eed6da77f680e4aa53903049c837e850b9d5995762578b8e89afda4",
+            "producer_matches_low_root_instruction": true,
+            "producer_output_node_sha256": "a25cbf574d6949c02756816c15a1eb2a1bc807d0dcc8e7f9f88daeba9e22638b"
+          }
+        ],
+        "predicate_encoding_established": false,
+        "predicate_identity_set_matches": true,
+        "producer_consumer_order_established": true,
+        "scope": "Exact observed root-pair and one-bit predicate-identity binding only; predicate encoding, carry arithmetic, instruction semantics, and hardware conformance are excluded."
+      },
+      "root_predicate_pair_binding_available": true,
+      "root_predicate_pair_binding_predicate_count": 1,
+      "selected_block_index": 22,
+      "selected_call_stack": [],
+      "selection_criterion": "Fewest aggregate source parameter fields, then lowest instruction offset, then first bounded call context containing the target field.",
+      "special_register_leaf_count": 4,
+      "target_field_represented": true,
+      "unmodeled_instruction_node_count": 37,
+      "unmodeled_opcode_histogram": {
+        "IADD3": 3,
+        "IADD3.X": 1,
+        "IMAD.IADD": 2,
+        "IMAD.SHL.U32": 2,
+        "LDG.E": 1,
+        "LEA": 2,
+        "LEA.HI": 2,
+        "LEA.HI.SX32": 1,
+        "LEA.HI.X": 1,
+        "LOP3.LUT": 2,
+        "PRMT": 1,
+        "SHF.R.S32.HI": 5,
+        "UIADD3": 2,
+        "UIADD3.X": 1,
+        "ULEA": 4,
+        "ULEA.HI.X": 2,
+        "USHF.L.U32": 1,
+        "USHF.R.S32.HI": 3,
+        "USHF.R.U32.HI": 1
+      },
+      "unsupported_or_entry_node_count": 48
+    },
+    {
+      "access_class": "candidate_write",
+      "address_registers": [
+        "R8",
+        "R9"
+      ],
+      "ambiguous_reaching_definition_node_count": 7,
+      "available": true,
+      "available_call_context_count": 5,
+      "closed_supported_formula": false,
+      "coordinate_special_register_leaf_count": 5,
+      "cyclic_reaching_definition_node_count": 1,
+      "entry_predicate_leaf_count": 0,
+      "expression_graph_sha256": "ddb2c07e12a2c5af3ba53b998bf6089fb2df3943639071cc72a0d130b489998f",
+      "field": "output_ptr",
+      "instruction_definition_node_count": 89,
+      "instruction_offset": 43408,
+      "launch_domain_bound_special_register_leaf_count": 5,
+      "memory_opcode": "STG.E.64",
+      "memory_space": "global",
+      "node_count": 191,
+      "partial_formula_all_local_lowering_obligations_proved": true,
+      "partial_formula_all_opaque_label_histogram": {
+        "IADD3": 3,
+        "IADD3.X": 1,
+        "IMAD.IADD": 3,
+        "IMAD.SHL.U32": 3,
+        "LDG.E": 1,
+        "LEA.HI": 4,
+        "LEA.HI.SX32": 1,
+        "LOP3.LUT": 5,
+        "PRMT": 1,
+        "SHF.L.U64.HI": 1,
+        "SHF.R.S32.HI": 5,
+        "UIADD3": 2,
+        "UIADD3.X": 1,
+        "ULEA": 4,
+        "ULEA.HI.X": 2,
+        "USHF.L.U32": 1,
+        "USHF.R.S32.HI": 3,
+        "opaque_join": 7,
+        "opaque_leaf:cyclic_reaching_definition": 1,
+        "opaque_operand:constant_memory": 3,
+        "opaque_operand:unsupported": 3,
+        "opaque_symbol:SR_CTAID.X": 1,
+        "opaque_symbol:SR_CTAID.Y": 1,
+        "opaque_symbol:SR_CTAID.Z": 1,
+        "opaque_symbol:SR_TID.X": 1,
+        "opaque_symbol:SR_TID.Y": 1,
+        "unmodeled_bvneg": 3,
+        "unmodeled_register_pair_concatenation": 1,
+        "unmodeled_register_pair_projection": 13
+      },
+      "partial_formula_all_root_intervals_full_width_unknown": true,
+      "partial_formula_all_roots_blocked": true,
+      "partial_formula_analysis_sha256": "742bb71e73d1212db6e68b34d60e2d39b38d075d4256349e2449d0d1e5979822",
+      "partial_formula_assumption_bounded_interval_node_count": 12,
+      "partial_formula_assumption_conditioned_nontrivial_root_interval_count": 0,
+      "partial_formula_blocker_analysis_sha256": "5885ebd67ab86dab2208990d41c23c1705e39ef4690a0a713c4fa0590d447295",
+      "partial_formula_bounded_interval_node_count": 31,
+      "partial_formula_closed": false,
+      "partial_formula_exact_interval_node_count": 25,
+      "partial_formula_interval_analysis_sha256": "123b43acaf53df037c023e55c77a21c0f80699c16fc3943311938261bbecd9a7",
+      "partial_formula_launch_domain_assumption_count": 10,
+      "partial_formula_local_lowering_obligation_count": 27,
+      "partial_formula_lowered_operation_node_count": 27,
+      "partial_formula_node_count": 122,
+      "partial_formula_opaque_node_count": 77,
+      "partial_formula_root_blocker_frontier": [
+        {
+          "argument_count": 3,
+          "blocker_sha256": "2f1dcddb5ac83c554bad05594ab8fc7d9ba07051847a4d635cdc558ab8fc760d",
+          "depth": 0,
+          "expression_node_sha256": "49dd601493d689f2948085cb399e5c387fed0a2bc409d87042af86e27c7883c9",
+          "formula_node_sha256": "e127bdc87ed7022f5384b7aeca7cb2ac48691b24f1ee49ad1d11e8ccbf2602b8",
+          "kind": "opaque_operation",
+          "label": "IADD3",
+          "root_formula_node_sha256": "e127bdc87ed7022f5384b7aeca7cb2ac48691b24f1ee49ad1d11e8ccbf2602b8",
+          "root_index": 0,
+          "width_bits": 32
+        },
+        {
+          "argument_count": 5,
+          "blocker_sha256": "35e7e5aaf2590154b873ea8d261b1b2bc1f96820a5cbfd61a00e5e784605a34c",
+          "depth": 0,
+          "expression_node_sha256": "5b7d0002a478245ec9b3b9e914a62d7f3c5df8738a06a572b9204960e5cf228d",
+          "formula_node_sha256": "c8bc8bca60f6c83a782b6f564a94b2f27d94af289b66d69b922bcf96fe7bd690",
+          "kind": "opaque_operation",
+          "label": "IADD3.X",
+          "root_formula_node_sha256": "c8bc8bca60f6c83a782b6f564a94b2f27d94af289b66d69b922bcf96fe7bd690",
+          "root_index": 1,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_frontier_blocker_count": 2,
+      "partial_formula_root_intervals": [
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "e127bdc87ed7022f5384b7aeca7cb2ac48691b24f1ee49ad1d11e8ccbf2602b8",
+          "full_width_unknown": true,
+          "interval_sha256": "b4f4d606315757f6972baacf56c42c750b54063687a6de8fa0765afe8134a724",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        },
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "c8bc8bca60f6c83a782b6f564a94b2f27d94af289b66d69b922bcf96fe7bd690",
+          "full_width_unknown": true,
+          "interval_sha256": "928defe0700107b279d54da2fda95f60efea7beae50e815b29bee28f7b4f52b8",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_nodes": [
+        "e127bdc87ed7022f5384b7aeca7cb2ac48691b24f1ee49ad1d11e8ccbf2602b8",
+        "c8bc8bca60f6c83a782b6f564a94b2f27d94af289b66d69b922bcf96fe7bd690"
+      ],
+      "partial_formula_sha256": "a72639532fb9364e9a5d4128bfb05d3662b96c3fbd9893aa0a79c4e487d596e0",
+      "partial_formula_translated_root_count": 2,
+      "partial_formula_well_typed": true,
+      "predicate_definition_node_count": 6,
+      "predicate_join_node_count": 0,
+      "predicate_source_edge_count": 6,
+      "proof_backed_instruction_node_count": 43,
+      "referenced_semantics_obligations": [
+        "iadd3_matches_ripple_carry_sum",
+        "imad_iadd_and_u32_share_modular_multiply_add_core",
+        "imad_matches_shift_add_multiply_accumulate",
+        "imad_wide_signed_full_32x32_to_64_definition_instance",
+        "imad_wide_signed_matches_twos_complement_shift_add_product",
+        "imad_wide_unsigned_full_32x32_to_64_definition_instance",
+        "imad_wide_unsigned_matches_shift_add_widened_product",
+        "mov_is_identity",
+        "register_transfer_full_32bit_definition_instance",
+        "register_transfer_shares_proposed_bit_copy_equation",
+        "uldc64_matches_little_endian_constant_memory_read",
+        "uldc_matches_little_endian_constant_memory_read",
+        "uniform_iadd3_full_32bit_definition_instance",
+        "uniform_iadd3_matches_ripple_carry_sum",
+        "uniform_imad_full_32bit_definition_instance",
+        "uniform_imad_matches_shift_add_multiply_accumulate",
+        "uniform_move_shares_proposed_identity_equation"
+      ],
+      "represented_parameter_fields": [
+        "head_dim_value",
+        "num_queries",
+        "o_strideM",
+        "output_ptr",
+        "seqstart_q_ptr"
+      ],
+      "root_nodes": [
+        "848a70cd8a17ee084f2d3d5af780f8c012ee0844105812be05f1ed6d91bb6273",
+        "6c918178b282aac120e4dc78b03eadcd098138de40ca89ebc2383ad315b778a0"
+      ],
+      "root_predicate_pair_binding": {
+        "available": true,
+        "binding_sha256": "b0255a1d0b91fe101021d542731d4b9ba07fedd241a72a6fde0c8a58e2cbaa17",
+        "carry_arithmetic_established": false,
+        "failure_reasons": [],
+        "field": "output_ptr",
+        "hardware_semantics_established": false,
+        "high_root": {
+          "expression_node_sha256": "5b7d0002a478245ec9b3b9e914a62d7f3c5df8738a06a572b9204960e5cf228d",
+          "formula_node_sha256": "c8bc8bca60f6c83a782b6f564a94b2f27d94af289b66d69b922bcf96fe7bd690",
+          "instruction_offset": 42752,
+          "opcode": "IADD3.X",
+          "predicate_inputs": [
+            "P6",
+            "P4"
+          ]
+        },
+        "low_root": {
+          "expression_node_sha256": "49dd601493d689f2948085cb399e5c387fed0a2bc409d87042af86e27c7883c9",
+          "formula_node_sha256": "e127bdc87ed7022f5384b7aeca7cb2ac48691b24f1ee49ad1d11e8ccbf2602b8",
+          "instruction_offset": 42656,
+          "opcode": "IADD3",
+          "predicate_outputs": [
+            "P6",
+            "P4"
+          ]
+        },
+        "predicate_bindings": [
+          {
+            "consumer_negated": false,
+            "consumer_source_node_sha256": "1738c77b918371e73db0641d654d3d930f1be2f6fe6bb7564d1f098258132a9f",
+            "predicate": "P6",
+            "producer_definition_node_sha256": "be2a7d86b139400089a409bf547f7a6fc1edcc0de6fd8350a05355859a9ebbec",
+            "producer_matches_low_root_instruction": true,
+            "producer_output_node_sha256": "1738c77b918371e73db0641d654d3d930f1be2f6fe6bb7564d1f098258132a9f"
+          },
+          {
+            "consumer_negated": false,
+            "consumer_source_node_sha256": "f11310ce8c1c3fb79c60fe213a894b3a0a4879c0ea3acae5a359220d0f185dbe",
+            "predicate": "P4",
+            "producer_definition_node_sha256": "4c75583a709fb99cdc96a867cbba1c4ebcc98876d20ce06f47805c9553175577",
+            "producer_matches_low_root_instruction": true,
+            "producer_output_node_sha256": "f11310ce8c1c3fb79c60fe213a894b3a0a4879c0ea3acae5a359220d0f185dbe"
+          }
+        ],
+        "predicate_encoding_established": false,
+        "predicate_identity_set_matches": true,
+        "producer_consumer_order_established": true,
+        "scope": "Exact observed root-pair and one-bit predicate-identity binding only; predicate encoding, carry arithmetic, instruction semantics, and hardware conformance are excluded."
+      },
+      "root_predicate_pair_binding_available": true,
+      "root_predicate_pair_binding_predicate_count": 2,
+      "selected_block_index": 78,
+      "selected_call_stack": [],
+      "selection_criterion": "Fewest aggregate source parameter fields, then lowest instruction offset, then first bounded call context containing the target field.",
+      "special_register_leaf_count": 5,
+      "target_field_represented": true,
+      "unmodeled_instruction_node_count": 46,
+      "unmodeled_opcode_histogram": {
+        "IADD3": 3,
+        "IADD3.X": 1,
+        "IMAD.IADD": 3,
+        "IMAD.SHL.U32": 3,
+        "LDG.E": 1,
+        "LEA.HI": 4,
+        "LEA.HI.SX32": 1,
+        "LOP3.LUT": 5,
+        "PRMT": 1,
+        "SHF.L.U64.HI": 1,
+        "SHF.R.S32.HI": 5,
+        "UIADD3": 4,
+        "UIADD3.X": 2,
+        "ULEA": 4,
+        "ULEA.HI.X": 2,
+        "USHF.L.U32": 2,
+        "USHF.R.S32.HI": 3,
+        "USHF.R.U32.HI": 1
+      },
+      "unsupported_or_entry_node_count": 59
+    },
+    {
+      "access_class": "candidate_write",
+      "address_registers": [
+        "R112",
+        "R113"
+      ],
+      "ambiguous_reaching_definition_node_count": 13,
+      "available": true,
+      "available_call_context_count": 5,
+      "closed_supported_formula": false,
+      "coordinate_special_register_leaf_count": 5,
+      "cyclic_reaching_definition_node_count": 1,
+      "entry_predicate_leaf_count": 0,
+      "expression_graph_sha256": "ad0d120d7f30725a820a7df27cfd5112901da8cd6606b3abdef5891ff628c7c3",
+      "field": "output_accum_ptr",
+      "instruction_definition_node_count": 146,
+      "instruction_offset": 47072,
+      "launch_domain_bound_special_register_leaf_count": 5,
+      "memory_opcode": "STG.E.128",
+      "memory_space": "global",
+      "node_count": 311,
+      "partial_formula_all_local_lowering_obligations_proved": true,
+      "partial_formula_all_opaque_label_histogram": {
+        "IADD3": 2,
+        "IADD3.X": 1,
+        "IMAD.IADD": 3,
+        "IMAD.SHL.U32": 2,
+        "LDG.E": 1,
+        "LEA.HI": 4,
+        "LEA.HI.SX32": 1,
+        "LOP3.LUT": 5,
+        "PRMT": 1,
+        "SHF.R.S32.HI": 6,
+        "UIADD3": 2,
+        "UIADD3.X": 1,
+        "ULEA": 8,
+        "ULEA.HI.X": 4,
+        "USHF.L.U32": 1,
+        "USHF.R.S32.HI": 5,
+        "opaque_join": 11,
+        "opaque_leaf:cyclic_reaching_definition": 1,
+        "opaque_operand:constant_memory": 1,
+        "opaque_operand:unsupported": 3,
+        "opaque_symbol:SR_CTAID.X": 1,
+        "opaque_symbol:SR_CTAID.Y": 1,
+        "opaque_symbol:SR_CTAID.Z": 1,
+        "opaque_symbol:SR_TID.X": 1,
+        "opaque_symbol:SR_TID.Y": 1,
+        "unmodeled_bvneg": 3,
+        "unmodeled_register_extension": 1,
+        "unmodeled_register_pair_concatenation": 2,
+        "unmodeled_register_pair_projection": 23
+      },
+      "partial_formula_all_root_intervals_full_width_unknown": true,
+      "partial_formula_all_roots_blocked": true,
+      "partial_formula_analysis_sha256": "a39b280c0db849af5b159ae1a3863995941b9fc7522cd6899242dbaffdbc7507",
+      "partial_formula_assumption_bounded_interval_node_count": 14,
+      "partial_formula_assumption_conditioned_nontrivial_root_interval_count": 0,
+      "partial_formula_blocker_analysis_sha256": "fad43e03d245e58adfc31f893ca64ec6fa82dcbcdd9fb67d911afb030807134a",
+      "partial_formula_bounded_interval_node_count": 33,
+      "partial_formula_closed": false,
+      "partial_formula_exact_interval_node_count": 27,
+      "partial_formula_interval_analysis_sha256": "22c1552cc53f70b94db26516b8c671bcdd3e325d2ba227a1b8a8e8fc83380a38",
+      "partial_formula_launch_domain_assumption_count": 10,
+      "partial_formula_local_lowering_obligation_count": 43,
+      "partial_formula_lowered_operation_node_count": 43,
+      "partial_formula_node_count": 157,
+      "partial_formula_opaque_node_count": 97,
+      "partial_formula_root_blocker_frontier": [
+        {
+          "argument_count": 3,
+          "blocker_sha256": "c69744bba95a69d4d1d2d2342799c93c1f53abead65d66d121c00a9baf49d0f8",
+          "depth": 0,
+          "expression_node_sha256": "e85b6b9cad5193d98cfbe981d3185dea49043eabbc2d784b7f1108e1b1cb16dd",
+          "formula_node_sha256": "1475647653f28f201b523ce9db47e6dcf76ae4ebea8b7a29dae35efa7cc8e2d0",
+          "kind": "opaque_operation",
+          "label": "IADD3",
+          "root_formula_node_sha256": "1475647653f28f201b523ce9db47e6dcf76ae4ebea8b7a29dae35efa7cc8e2d0",
+          "root_index": 0,
+          "width_bits": 32
+        },
+        {
+          "argument_count": 5,
+          "blocker_sha256": "c6c241ad761a757f1522506cfa4ab5a0f059954fc6f239d5ba18f1529b9a4da9",
+          "depth": 0,
+          "expression_node_sha256": "69dfb743c43b9cb3c716904bb23ee7df0a71ef11e1b2d582399e3230f9a2e675",
+          "formula_node_sha256": "468f88ad1296674fd569e39fa6dd0d7bebe3cf81b60a1d87b1a49b3c826d625c",
+          "kind": "opaque_operation",
+          "label": "IADD3.X",
+          "root_formula_node_sha256": "468f88ad1296674fd569e39fa6dd0d7bebe3cf81b60a1d87b1a49b3c826d625c",
+          "root_index": 1,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_frontier_blocker_count": 2,
+      "partial_formula_root_intervals": [
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "1475647653f28f201b523ce9db47e6dcf76ae4ebea8b7a29dae35efa7cc8e2d0",
+          "full_width_unknown": true,
+          "interval_sha256": "dd23b5445c89437bcb5e1a5e61f6cad70f548c7d693b4ee1ee4ff283e83ff755",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        },
+        {
+          "basis": "unbounded_opaque_operation",
+          "bound_depends_on_assumption": false,
+          "exact": false,
+          "formula_node_sha256": "468f88ad1296674fd569e39fa6dd0d7bebe3cf81b60a1d87b1a49b3c826d625c",
+          "full_width_unknown": true,
+          "interval_sha256": "426248d26b3d28f5f47da47e817717a11e7445c9fe61e8ff22c8b3ea3cbac3e4",
+          "maximum_inclusive": 4294967295,
+          "minimum_inclusive": 0,
+          "width_bits": 32
+        }
+      ],
+      "partial_formula_root_nodes": [
+        "1475647653f28f201b523ce9db47e6dcf76ae4ebea8b7a29dae35efa7cc8e2d0",
+        "468f88ad1296674fd569e39fa6dd0d7bebe3cf81b60a1d87b1a49b3c826d625c"
+      ],
+      "partial_formula_sha256": "8bdaf9ecb1afccd2bdb1bd316702917365892f3239013b43c0e33f8fc748832d",
+      "partial_formula_translated_root_count": 2,
+      "partial_formula_well_typed": true,
+      "predicate_definition_node_count": 9,
+      "predicate_join_node_count": 0,
+      "predicate_source_edge_count": 9,
+      "proof_backed_instruction_node_count": 88,
+      "referenced_semantics_obligations": [
+        "iadd3_matches_ripple_carry_sum",
+        "imad_iadd_and_u32_share_modular_multiply_add_core",
+        "imad_matches_shift_add_multiply_accumulate",
+        "imad_wide_signed_full_32x32_to_64_definition_instance",
+        "imad_wide_signed_matches_twos_complement_shift_add_product",
+        "imad_wide_unsigned_full_32x32_to_64_definition_instance",
+        "imad_wide_unsigned_matches_shift_add_widened_product",
+        "mov_is_identity",
+        "register_transfer_full_32bit_definition_instance",
+        "register_transfer_shares_proposed_bit_copy_equation",
+        "uldc64_matches_little_endian_constant_memory_read",
+        "uldc_matches_little_endian_constant_memory_read",
+        "uldc_u8_matches_little_endian_constant_memory_read",
+        "uniform_iadd3_full_32bit_definition_instance",
+        "uniform_iadd3_matches_ripple_carry_sum",
+        "uniform_imad_full_32bit_definition_instance",
+        "uniform_imad_matches_shift_add_multiply_accumulate",
+        "uniform_move_shares_proposed_identity_equation"
+      ],
+      "represented_parameter_fields": [
+        "custom_mask_type",
+        "head_dim_value",
+        "k_strideB",
+        "k_strideH",
+        "key_ptr",
+        "num_heads",
+        "num_queries",
+        "o_strideM",
+        "output_accum_ptr",
+        "output_ptr",
+        "q_strideM",
+        "seqstart_k_ptr",
+        "seqstart_q_ptr"
+      ],
+      "root_nodes": [
+        "d5570d3d0289e0ce809c53774fcf054f1ed665fd96c34056b3d82f1e59d13910",
+        "b71fdf23549d2ff5d19dcf2cb7639b9b166199bf5641d7048fb1ec9a1f8063e1"
+      ],
+      "root_predicate_pair_binding": {
+        "available": true,
+        "binding_sha256": "f2477f9ea6ff7e770acbc4471221850f6b85167b36d378093c3a2b2b7979e558",
+        "carry_arithmetic_established": false,
+        "failure_reasons": [],
+        "field": "output_accum_ptr",
+        "hardware_semantics_established": false,
+        "high_root": {
+          "expression_node_sha256": "69dfb743c43b9cb3c716904bb23ee7df0a71ef11e1b2d582399e3230f9a2e675",
+          "formula_node_sha256": "468f88ad1296674fd569e39fa6dd0d7bebe3cf81b60a1d87b1a49b3c826d625c",
+          "instruction_offset": 46496,
+          "opcode": "IADD3.X",
+          "predicate_inputs": [
+            "P1"
+          ]
+        },
+        "low_root": {
+          "expression_node_sha256": "e85b6b9cad5193d98cfbe981d3185dea49043eabbc2d784b7f1108e1b1cb16dd",
+          "formula_node_sha256": "1475647653f28f201b523ce9db47e6dcf76ae4ebea8b7a29dae35efa7cc8e2d0",
+          "instruction_offset": 46480,
+          "opcode": "IADD3",
+          "predicate_outputs": [
+            "P1"
+          ]
+        },
+        "predicate_bindings": [
+          {
+            "consumer_negated": false,
+            "consumer_source_node_sha256": "ebb3840ccc3780e8cbcf988d3e9b4039e994699629857f4e1146ddcc1d07ef38",
+            "predicate": "P1",
+            "producer_definition_node_sha256": "7fb57e1695674e1e18acfdd5ef40527f3c8605fbd9ba9e0d6c85c028ffa12369",
+            "producer_matches_low_root_instruction": true,
+            "producer_output_node_sha256": "ebb3840ccc3780e8cbcf988d3e9b4039e994699629857f4e1146ddcc1d07ef38"
+          }
+        ],
+        "predicate_encoding_established": false,
+        "predicate_identity_set_matches": true,
+        "producer_consumer_order_established": true,
+        "scope": "Exact observed root-pair and one-bit predicate-identity binding only; predicate encoding, carry arithmetic, instruction semantics, and hardware conformance are excluded."
+      },
+      "root_predicate_pair_binding_available": true,
+      "root_predicate_pair_binding_predicate_count": 1,
+      "selected_block_index": 92,
+      "selected_call_stack": [],
+      "selection_criterion": "Fewest aggregate source parameter fields, then lowest instruction offset, then first bounded call context containing the target field.",
+      "special_register_leaf_count": 5,
+      "target_field_represented": true,
+      "unmodeled_instruction_node_count": 58,
+      "unmodeled_opcode_histogram": {
+        "IADD3": 2,
+        "IADD3.X": 1,
+        "IMAD.IADD": 3,
+        "IMAD.SHL.U32": 2,
+        "LDG.E": 2,
+        "LEA.HI": 4,
+        "LEA.HI.SX32": 1,
+        "LOP3.LUT": 5,
+        "PRMT": 1,
+        "SHF.R.S32.HI": 6,
+        "UIADD3": 6,
+        "UIADD3.X": 3,
+        "ULEA": 10,
+        "ULEA.HI.X": 4,
+        "USHF.L.U32": 2,
+        "USHF.R.S32.HI": 5,
+        "USHF.R.U32.HI": 1
+      },
+      "unsupported_or_entry_node_count": 77
+    }
+  ],
+  "source_certificate_sha256": "95415441d850c0ac813e648aa903279fbf9ba211bc8a5b711c53a4793aab7a14",
+  "special_register_concrete_values_established": false,
+  "special_register_coordinate_correspondence_established": false,
+  "special_register_hardware_acquisition_established": false,
+  "special_register_launch_domain_assumptions_bound": true,
+  "summary_sha256": "507ebca00546620df8fa00f61cd1ffdfccc5fde3a4694912d36ae7fab2bff6bd",
+  "total_selections": 5,
+  "typed_z3_translation_established": true,
+  "unbounded_context_sensitive_expression_reaching_definitions_established": false
+}

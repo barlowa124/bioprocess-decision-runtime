@@ -1,0 +1,144 @@
+{
+  "deployed_sdpa_correspondence_established": false,
+  "execution_profile": "huggingface_eager",
+  "execution_root_sha256": "a46ee97734d43c860b77384a2a1b71249ae2009e396027bfd2270d64f489521c",
+  "first_divergence": null,
+  "fixed_input_canonical_eager_prediction_established": true,
+  "full_execution_records_committed": false,
+  "hardware_instruction_semantics_established": false,
+  "input_ids": {
+    "device": "cuda:0",
+    "dtype": "torch.int64",
+    "kind": "tensor",
+    "layout": "torch.strided",
+    "numel": 30,
+    "sha256": "4716163e6283839eb195d7fd13f7c673b2fffb04ba5909cafeb1dc3466190d5f",
+    "shape": [
+      1,
+      30
+    ]
+  },
+  "input_token_ids": [
+    [
+      2,
+      105,
+      2364,
+      107,
+      818,
+      12123,
+      6013,
+      563,
+      236743,
+      236800,
+      236771,
+      3591,
+      532,
+      45261,
+      236761,
+      14300,
+      672,
+      1660,
+      3540,
+      236881,
+      25685,
+      8438,
+      653,
+      2301,
+      236761,
+      106,
+      107,
+      105,
+      4368,
+      107
+    ]
+  ],
+  "instruction_coverage_complete": true,
+  "instruction_coverage_count": 533,
+  "logits_bit_exact": true,
+  "model_state_sha256": "dc9cb520fe40ed2118776131aeef0d437bd7ba3576350da67255fdd8482e64ad",
+  "observed_logits": {
+    "device": "cuda:0",
+    "dtype": "torch.bfloat16",
+    "kind": "tensor",
+    "layout": "torch.strided",
+    "numel": 262144,
+    "sha256": "62bcef43c63c1381cbfdc1d752bd8ce71e68e96c96351a560a52b3d203f5c6d4",
+    "shape": [
+      1,
+      1,
+      262144
+    ]
+  },
+  "observed_token_ids": [
+    10784
+  ],
+  "predicted_logits": {
+    "device": "cuda:0",
+    "dtype": "torch.bfloat16",
+    "kind": "tensor",
+    "layout": "torch.strided",
+    "numel": 262144,
+    "sha256": "62bcef43c63c1381cbfdc1d752bd8ce71e68e96c96351a560a52b3d203f5c6d4",
+    "shape": [
+      1,
+      1,
+      262144
+    ]
+  },
+  "predicted_token_ids": [
+    10784
+  ],
+  "predicted_token_ids_descriptor": {
+    "device": "cuda:0",
+    "dtype": "torch.int64",
+    "kind": "tensor",
+    "layout": "torch.strided",
+    "numel": 1,
+    "sha256": "cfc52d236fe745b7dfe5a76c7c725c7def053d060d389b7e2306c1dfc919fd52",
+    "shape": [
+      1
+    ]
+  },
+  "program_sha256": "a32274520915ed7dcbf48634499c9e434270b59116ea6c19fdee8ca8637e4712",
+  "schema_version": 1,
+  "scope": "Compact fixed-input commitment to a bit-exact typed-IR prediction against pinned Hugging Face eager execution; full instruction records are omitted and no SDPA, fused-kernel, hardware-semantic, scientific, or regulatory equivalence is established.",
+  "selected_tokens_exact": true,
+  "selection_proofs": [
+    {
+      "all_competitors_not_greater": true,
+      "argmax_recomputed": true,
+      "batch_index": 0,
+      "runner_up_logit": 29.625,
+      "runner_up_logit_descriptor": {
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "kind": "tensor",
+        "layout": "torch.strided",
+        "numel": 1,
+        "sha256": "65f6066084fbc06064cbe925b0834d51e40ce245b865994db15fe6f767ef7634",
+        "shape": [
+          1
+        ]
+      },
+      "runner_up_token_id": 3771,
+      "selected_logit": 33.5,
+      "selected_logit_descriptor": {
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "kind": "tensor",
+        "layout": "torch.strided",
+        "numel": 1,
+        "sha256": "82c34c60df34b65c17a22d61357405e5b609fe05e8599f074811994041ff1437",
+        "shape": [
+          1
+        ]
+      },
+      "selected_token_id": 10784,
+      "selection_rule": "lowest token index attaining the maximum logit",
+      "strict_winner": true,
+      "winning_margin_float32": 3.875
+    }
+  ],
+  "source_certificate_sha256": "cd3f1c72402fc0748e7ca779504040542863fd43548d9eb98dec296a3a5e625e",
+  "summary_sha256": "be9f84b181c8ab6210d6ddd29dc2454814dfa253839cd6ec30b9c86056349723"
+}

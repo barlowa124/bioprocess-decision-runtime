@@ -1,0 +1,893 @@
+{
+  "abstract_memory_address_width_bits": 8,
+  "certificate_sha256": "6c463440e34c600f2d8159829b0e400fd856a92fc610981d7ebb81ad85d1ba56",
+  "covered_base_opcodes": [
+    "BRA",
+    "BRA.U",
+    "EXIT",
+    "FADD",
+    "FFMA",
+    "FMUL",
+    "FSEL",
+    "IADD3",
+    "IMAD",
+    "IMAD.IADD",
+    "IMAD.MOV",
+    "IMAD.MOV.U32",
+    "IMAD.SHL.U32",
+    "IMAD.U32",
+    "IMAD.WIDE",
+    "IMAD.WIDE.U32",
+    "ISETP.EQ.AND",
+    "ISETP.GE.AND",
+    "ISETP.GE.U32.AND",
+    "ISETP.GT.AND",
+    "ISETP.GT.U32.AND",
+    "ISETP.LT.AND",
+    "ISETP.LT.U32.AND",
+    "ISETP.NE.AND",
+    "LDG",
+    "LDG.E",
+    "LDG.E.64",
+    "LDG.E.LTC128B.128",
+    "LDGSTS",
+    "LDGSTS.E.BYPASS.LTC128B.128",
+    "LEA",
+    "LEA.HI",
+    "LEA.HI.SX32",
+    "LEA.HI.X",
+    "LEA.HI.X.SX32",
+    "LOP3.LUT",
+    "MOV",
+    "NOP",
+    "R2UR",
+    "S2R",
+    "S2UR",
+    "SEL",
+    "SHF.R.U32.HI",
+    "STG",
+    "STG.E.128",
+    "STG.E.64",
+    "UIADD3",
+    "UIMAD",
+    "UIMAD.WIDE",
+    "UIMAD.WIDE.U32",
+    "ULDC",
+    "ULDC.64",
+    "ULDC.U8",
+    "ULEA",
+    "ULEA.HI",
+    "ULEA.HI.SX32",
+    "ULEA.HI.X",
+    "ULEA.HI.X.SX32",
+    "UMOV"
+  ],
+  "excluded": [
+    "Opcode modifiers not explicitly named in each obligation",
+    "register width and type variants beyond the stated formulas",
+    "Memory forms beyond the declared fixed-width abstract byte-array equations",
+    "LEA versus ULEA uniform-register and warp-uniform behavior; shared arithmetic is an explicit premise",
+    "Special-register values, acquisition semantics, and lane or warp uniformity of SR sources",
+    "Barrier, warp, reconvergence, and complete control-flow semantics",
+    "NVIDIA hardware conformance to these proposed equations"
+  ],
+  "proof_strength_summary": {
+    "full_width_definitional_or_compositional_instances": 9,
+    "independent_reduced_width_references": 4
+  },
+  "proofs": [
+    {
+      "counterexample": null,
+      "name": "mov_is_identity",
+      "proved": true,
+      "scope": {
+        "input": "all 8-bit values",
+        "opcode": "MOV"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "iadd3_matches_ripple_carry_sum",
+      "proved": true,
+      "scope": {
+        "flags": "carry and predicate outputs excluded",
+        "input": "all triples of 8-bit values",
+        "opcode": "IADD3"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "imad_matches_shift_add_multiply_accumulate",
+      "proved": true,
+      "scope": {
+        "flags": "base modular form only",
+        "input": "all triples of 8-bit unsigned values",
+        "opcode": "IMAD"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "uniform_move_shares_proposed_identity_equation",
+      "proved": true,
+      "scope": {
+        "boundary": "Register selection, width encoding, modifiers, uniformity, and hardware behavior are excluded.",
+        "input": "all 8-bit values",
+        "opcode": "UMOV",
+        "premise": "MOV and UMOV share the modeled value equation; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Reduced-width identity within the proposed equation."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "register_transfer_shares_proposed_bit_copy_equation",
+      "proved": true,
+      "scope": {
+        "boundary": "Special-register values, destination selection, width encoding, modifiers, uniformity, and hardware behavior are excluded.",
+        "input": "all 8-bit abstract source values",
+        "opcodes": [
+          "S2R",
+          "S2UR",
+          "R2UR"
+        ],
+        "premise": "The selected transfer forms preserve the modeled source bits; special-register acquisition, register-file selection, and uniform behavior are excluded.",
+        "proof_strength": "Reduced-width identity within the proposed equation."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "uniform_iadd3_matches_ripple_carry_sum",
+      "proved": true,
+      "scope": {
+        "boundary": "Only the four-operand value form is modeled; carry and predicate outputs, .X forms, modifiers, uniformity, and hardware behavior are excluded.",
+        "input": "all triples of 8-bit values",
+        "opcode": "UIADD3",
+        "premise": "IADD3 and UIADD3 share the modeled low-word arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Independent reduced-width ripple-carry reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "uniform_imad_matches_shift_add_multiply_accumulate",
+      "proved": true,
+      "scope": {
+        "boundary": "Only the four-operand low-word form is modeled; carry, high-word, signedness modifiers, uniformity, and hardware behavior are excluded.",
+        "input": "all triples of 8-bit unsigned values",
+        "opcode": "UIMAD",
+        "premise": "IMAD and UIMAD share the modeled low-word arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Independent reduced-width shift-add reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "register_transfer_full_32bit_definition_instance",
+      "proved": true,
+      "scope": {
+        "boundary": "Special-register values, destination selection, width encoding, modifiers, uniformity, and hardware behavior are excluded.",
+        "input": "all 32-bit abstract source values",
+        "modeled_widths": {
+          "result_bits": 32,
+          "source_bits": 32
+        },
+        "opcodes": [
+          "S2R",
+          "S2UR",
+          "R2UR"
+        ],
+        "premise": "The selected transfer forms preserve the modeled source bits; special-register acquisition, register-file selection, and uniform behavior are excluded.",
+        "proof_strength": "Full-width definitional instance of the proposed equation; not an independent transfer or hardware reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "uniform_iadd3_full_32bit_definition_instance",
+      "proved": true,
+      "scope": {
+        "boundary": "Only the four-operand value form is modeled; carry and predicate outputs, .X forms, modifiers, uniformity, and hardware behavior are excluded.",
+        "input": "all triples of 32-bit values",
+        "modeled_widths": {
+          "operand_bits": 32,
+          "result_bits": 32
+        },
+        "opcode": "UIADD3",
+        "premise": "IADD3 and UIADD3 share the modeled low-word arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Full-width definitional instance of the proposed equation; not an independent circuit reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "uniform_imad_full_32bit_definition_instance",
+      "proved": true,
+      "scope": {
+        "boundary": "Only the four-operand low-word form is modeled; carry, high-word, signedness modifiers, uniformity, and hardware behavior are excluded.",
+        "input": "all triples of 32-bit values under low-word modular arithmetic",
+        "modeled_widths": {
+          "operand_bits": 32,
+          "result_bits": 32
+        },
+        "opcode": "UIMAD",
+        "premise": "IMAD and UIMAD share the modeled low-word arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Full-width definitional instance of the proposed equation; not an independent circuit reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "lop3_lut_0x96_is_three_input_xor",
+      "proved": true,
+      "scope": {
+        "extension": "bitwise and therefore width-independent",
+        "input": "all triples of 8-bit values",
+        "lut": "0x96",
+        "opcode": "LOP3.LUT"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "lop3_lut_0xe8_is_three_input_majority",
+      "proved": true,
+      "scope": {
+        "extension": "bitwise and therefore width-independent",
+        "input": "all triples of 8-bit values",
+        "lut": "0xe8",
+        "opcode": "LOP3.LUT"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "sel_obeys_predicate",
+      "proved": true,
+      "scope": {
+        "input": "all pairs of 8-bit values and both predicate values",
+        "opcode": "SEL"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "isetp_ge_u32_matches_unsigned_order",
+      "proved": true,
+      "scope": {
+        "extension": "unsigned-order identity is width-independent",
+        "input": "all pairs of 8-bit values",
+        "opcode": "ISETP.GE.U32"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "isetp_eq_and_matches_comparison_and_prior_predicate",
+      "proved": true,
+      "scope": {
+        "boundary": "Predicate output only; condition-code side effects and opcode modifiers are excluded.",
+        "input": "all pairs of 8-bit values and both prior-predicate values",
+        "opcode": "ISETP.EQ.AND"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "isetp_ne_and_matches_comparison_and_prior_predicate",
+      "proved": true,
+      "scope": {
+        "boundary": "Predicate output only; condition-code side effects and opcode modifiers are excluded.",
+        "input": "all pairs of 8-bit values and both prior-predicate values",
+        "opcode": "ISETP.NE.AND"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "isetp_ge_and_matches_comparison_and_prior_predicate",
+      "proved": true,
+      "scope": {
+        "boundary": "Predicate output only; condition-code side effects and opcode modifiers are excluded.",
+        "input": "all pairs of 8-bit values and both prior-predicate values",
+        "opcode": "ISETP.GE.AND"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "isetp_gt_and_matches_comparison_and_prior_predicate",
+      "proved": true,
+      "scope": {
+        "boundary": "Predicate output only; condition-code side effects and opcode modifiers are excluded.",
+        "input": "all pairs of 8-bit values and both prior-predicate values",
+        "opcode": "ISETP.GT.AND"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "isetp_lt_and_matches_comparison_and_prior_predicate",
+      "proved": true,
+      "scope": {
+        "boundary": "Predicate output only; condition-code side effects and opcode modifiers are excluded.",
+        "input": "all pairs of 8-bit values and both prior-predicate values",
+        "opcode": "ISETP.LT.AND"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "isetp_ge_u32_and_matches_comparison_and_prior_predicate",
+      "proved": true,
+      "scope": {
+        "boundary": "Predicate output only; condition-code side effects and opcode modifiers are excluded.",
+        "input": "all pairs of 8-bit values and both prior-predicate values",
+        "opcode": "ISETP.GE.U32.AND"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "isetp_gt_u32_and_matches_comparison_and_prior_predicate",
+      "proved": true,
+      "scope": {
+        "boundary": "Predicate output only; condition-code side effects and opcode modifiers are excluded.",
+        "input": "all pairs of 8-bit values and both prior-predicate values",
+        "opcode": "ISETP.GT.U32.AND"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "isetp_lt_u32_and_matches_comparison_and_prior_predicate",
+      "proved": true,
+      "scope": {
+        "boundary": "Predicate output only; condition-code side effects and opcode modifiers are excluded.",
+        "input": "all pairs of 8-bit values and both prior-predicate values",
+        "opcode": "ISETP.LT.U32.AND"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "imad_move_forms_are_identity_encodings",
+      "proved": true,
+      "scope": {
+        "boundary": "Proposed move pseudo-form only; encoded source selection and modifiers are premises.",
+        "input": "all 8-bit source values",
+        "opcodes": [
+          "IMAD.MOV",
+          "IMAD.MOV.U32"
+        ]
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "shf_r_u32_hi_selects_low_at_zero_and_high_at_word_width",
+      "proved": true,
+      "scope": {
+        "boundary": "Reduced-width funnel-shift model; hardware shift masking and other modifiers are excluded.",
+        "input": "all pairs of 8-bit words at shift values zero and eight",
+        "opcode": "SHF.R.U32.HI"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "imad_iadd_and_u32_share_modular_multiply_add_core",
+      "proved": true,
+      "scope": {
+        "boundary": "Core low-word equation only; high-word, carry, sign-extension, and modifiers are excluded.",
+        "input": "all triples of 8-bit values",
+        "opcodes": [
+          "IMAD.IADD",
+          "IMAD.U32"
+        ]
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "imad_shl_power_of_two_form_matches_left_shift",
+      "proved": true,
+      "scope": {
+        "boundary": "One power-of-two form; arbitrary immediates and modifiers are not proved.",
+        "input": "all 8-bit values for the checked multiply-by-eight form",
+        "opcode": "IMAD.SHL.U32"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "fadd_rne_is_bit_commutative_for_non_nan_results",
+      "proved": true,
+      "scope": {
+        "boundary": "Abstract IEEE-754 RNE model; FTZ, saturation, and hardware conformance are excluded.",
+        "input": "all non-NaN float32 pairs whose RNE sum is not NaN",
+        "opcode": "FADD"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "fmul_rne_is_bit_commutative_for_non_nan_results",
+      "proved": true,
+      "scope": {
+        "boundary": "Abstract IEEE-754 RNE model; FTZ, saturation, and hardware conformance are excluded.",
+        "input": "all non-NaN float32 pairs whose RNE product is not NaN",
+        "opcode": "FMUL"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "ffma_proposed_semantics_is_single_rounding_ieee_fma",
+      "proved": true,
+      "scope": {
+        "boundary": "Definition check in abstract IEEE-754 RNE theory; modifiers and hardware conformance are excluded.",
+        "input": "all float32 triples",
+        "opcode": "FFMA"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "fsel_and_sel_share_predicate_selection_equation",
+      "proved": true,
+      "scope": {
+        "input": "all abstract operand bit patterns and predicate values",
+        "opcodes": [
+          "FSEL",
+          "SEL"
+        ]
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "nop_preserves_state_branch_selects_target_and_exit_terminates",
+      "proved": true,
+      "scope": {
+        "boundary": "Abstract control-state equations; reconvergence, predication, PC width, and hardware behavior are excluded.",
+        "input": "all 8-bit abstract states and branch targets",
+        "opcodes": [
+          "NOP",
+          "BRA",
+          "BRA.U",
+          "EXIT"
+        ]
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "uldc64_matches_little_endian_constant_memory_read",
+      "proved": true,
+      "scope": {
+        "boundary": "Proposed 64-bit little-endian read only; constant-bank selection, alignment, faults, caching, register-pair placement and encoding, and hardware behavior excluded.",
+        "input": "all 8-bit abstract addresses and byte-array constant memories",
+        "modeled_widths": {
+          "result_bits": 64
+        },
+        "opcode": "ULDC.64",
+        "proof_strength": "Width-specific definitional identity within the proposed byte-array equation."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "uldc_matches_little_endian_constant_memory_read",
+      "proved": true,
+      "scope": {
+        "boundary": "Proposed 32-bit little-endian read only; constant-bank selection, alignment, faults, caching, register extension, and hardware behavior excluded.",
+        "input": "all 8-bit abstract addresses and byte-array constant memories",
+        "modeled_widths": {
+          "result_bits": 32
+        },
+        "opcode": "ULDC",
+        "proof_strength": "Width-specific definitional identity within the proposed byte-array equation."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "uldc_u8_matches_little_endian_constant_memory_read",
+      "proved": true,
+      "scope": {
+        "boundary": "Proposed 8-bit little-endian read only; constant-bank selection, alignment, faults, caching, register extension, and hardware behavior excluded.",
+        "input": "all 8-bit abstract addresses and byte-array constant memories",
+        "modeled_widths": {
+          "result_bits": 8
+        },
+        "opcode": "ULDC.U8",
+        "proof_strength": "Width-specific definitional identity within the proposed byte-array equation."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "ldg32_reads_little_endian_and_preserves_abstract_global_memory",
+      "proved": true,
+      "scope": {
+        "boundary": "Proposed 32-bit read transition only; modifiers, alignment, faults, caching, ordering, and hardware behavior excluded.",
+        "input": "all 8-bit abstract addresses and byte-array global memories",
+        "opcode": "LDG"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "stg32_then_ldg32_at_same_address_returns_stored_bits",
+      "proved": true,
+      "scope": {
+        "boundary": "Sequential proposed little-endian byte-array model; concurrency, alignment, faults, caches, ordering, and hardware behavior excluded.",
+        "input": "all 8-bit abstract addresses, 32-bit values, and byte-array global memories",
+        "opcodes": [
+          "STG",
+          "LDG"
+        ]
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "stg32_preserves_nonoverlapping_abstract_global_byte",
+      "proved": true,
+      "scope": {
+        "boundary": "Single-threaded proposed byte-array update only; concurrency and hardware behavior excluded.",
+        "input": "all 8-bit abstract addresses, nonoverlapping byte addresses, 32-bit values, and global memories",
+        "opcode": "STG"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "ldgsts128_preserves_global_and_copies_128_bits_to_shared",
+      "proved": true,
+      "scope": {
+        "boundary": "Proposed sequential 128-bit global-read/shared-write equation; async behavior, predicates, barriers, alignment, faults, ordering, and hardware behavior excluded.",
+        "input": "all 8-bit abstract global/shared addresses and byte-array memories",
+        "opcode": "LDGSTS"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "ldg_64_reads_little_endian_and_preserves_global_memory",
+      "proved": true,
+      "scope": {
+        "boundary": "Width-specific proposed read equation; cache/eviction modifiers are uninterpreted premises and alignment, faults, ordering, concurrency, and hardware behavior are excluded.",
+        "input": "all 8-bit abstract addresses and 64-bit global-memory values",
+        "opcode": "LDG.E.64"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "stg_64_then_matching_ldg_returns_stored_bits",
+      "proved": true,
+      "scope": {
+        "boundary": "Sequential width-specific proposed byte-array equation; modifiers, alignment, faults, caches, ordering, concurrency, and hardware behavior are excluded.",
+        "input": "all 8-bit abstract addresses, 64-bit values, and global memories",
+        "opcodes": [
+          "STG.E.64",
+          "LDG.E.64"
+        ]
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "ldg_128_reads_little_endian_and_preserves_global_memory",
+      "proved": true,
+      "scope": {
+        "boundary": "Width-specific proposed read equation; cache/eviction modifiers are uninterpreted premises and alignment, faults, ordering, concurrency, and hardware behavior are excluded.",
+        "input": "all 8-bit abstract addresses and 128-bit global-memory values",
+        "opcode": "LDG.E.LTC128B.128"
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "stg_128_then_matching_ldg_returns_stored_bits",
+      "proved": true,
+      "scope": {
+        "boundary": "Sequential width-specific proposed byte-array equation; modifiers, alignment, faults, caches, ordering, concurrency, and hardware behavior are excluded.",
+        "input": "all 8-bit abstract addresses, 128-bit values, and global memories",
+        "opcodes": [
+          "STG.E.128",
+          "LDG.E.LTC128B.128"
+        ]
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "imad_wide_unsigned_matches_shift_add_widened_product",
+      "proved": true,
+      "scope": {
+        "boundary": "Reduced-width proposed unsigned multiply-add equation; signed forms, carry modifiers, register pairing, and hardware behavior excluded.",
+        "input": "all pairs of 8-bit unsigned factors and 16-bit addends",
+        "opcodes": [
+          "IMAD.WIDE.U32",
+          "UIMAD.WIDE.U32"
+        ],
+        "proof_strength": "Independent reduced-width shift-add reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "imad_wide_signed_matches_twos_complement_shift_add_product",
+      "proved": true,
+      "scope": {
+        "boundary": "Reduced-width proposed signed multiply-add equation; unsigned forms, carry modifiers, register pairing, and hardware behavior excluded.",
+        "input": "all pairs of 8-bit two's-complement factors and 16-bit addends",
+        "opcodes": [
+          "IMAD.WIDE",
+          "UIMAD.WIDE"
+        ],
+        "proof_strength": "Independent reduced-width two's-complement magnitude/shift-add reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "ulea_no_carry_low_and_high_results_recompose_when_low_carry_is_zero",
+      "proved": true,
+      "scope": {
+        "boundary": "Reduced-width proposed separate no-carry low/high equations; .X carry, sign extension, arbitrary shifts, register encoding, uniformity, and hardware behavior excluded.",
+        "input": "all 16-bit bases and 8-bit unsigned indices for fixed shift three under zero low-half carry",
+        "modeled_widths": {
+          "address_bits": 16,
+          "index_bits": 8
+        },
+        "opcodes": [
+          "ULEA",
+          "ULEA.HI",
+          "LEA",
+          "LEA.HI"
+        ],
+        "premise": "LEA and ULEA share the modeled arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Reduced-width compositional identity within the proposed equation."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "ulea_x_carry_low_and_high_results_recompose_wide_shift_add",
+      "proved": true,
+      "scope": {
+        "boundary": "Reduced-width proposed carry-consuming high-half equation; predicate production/encoding, sign extension, arbitrary shifts, register encoding, uniformity, and hardware behavior excluded.",
+        "input": "all 16-bit bases and 8-bit unsigned indices for fixed shift three with generated low-half carry",
+        "modeled_widths": {
+          "address_bits": 16,
+          "index_bits": 8
+        },
+        "opcodes": [
+          "ULEA",
+          "ULEA.HI.X",
+          "LEA",
+          "LEA.HI.X"
+        ],
+        "premise": "LEA and ULEA share the modeled arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Reduced-width compositional identity within the proposed equation."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "lea_sx32_no_carry_low_and_high_recompose_signed_shift_add_when_carry_is_zero",
+      "proved": true,
+      "scope": {
+        "boundary": "Reduced-width proposed signed-index no-carry equation; SX32 is represented by an 8-bit source proxy, arbitrary shifts, register encoding, uniformity, and hardware behavior excluded.",
+        "input": "all 16-bit bases and signed 8-bit indices for fixed shift three under zero low-half carry",
+        "modeled_widths": {
+          "SX32_source_proxy_bits": 8,
+          "address_bits": 16
+        },
+        "opcodes": [
+          "ULEA",
+          "ULEA.HI.SX32",
+          "LEA",
+          "LEA.HI.SX32"
+        ],
+        "premise": "LEA and ULEA share the modeled arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Reduced-width compositional identity within the proposed equation."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "lea_x_sx32_carry_low_and_high_recompose_signed_shift_add",
+      "proved": true,
+      "scope": {
+        "boundary": "Reduced-width proposed signed-index carry-consuming equation; SX32 is represented by an 8-bit source proxy, predicate encoding, arbitrary shifts, register encoding, uniformity, and hardware behavior excluded.",
+        "input": "all 16-bit bases and signed 8-bit indices for fixed shift three with generated low-half carry",
+        "modeled_widths": {
+          "SX32_source_proxy_bits": 8,
+          "address_bits": 16
+        },
+        "opcodes": [
+          "ULEA",
+          "ULEA.HI.X.SX32",
+          "LEA",
+          "LEA.HI.X.SX32"
+        ],
+        "premise": "LEA and ULEA share the modeled arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Reduced-width compositional identity within the proposed equation."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "imad_wide_unsigned_full_32x32_to_64_definition_instance",
+      "proved": true,
+      "scope": {
+        "boundary": "Carry outputs, register pairing/encoding, modifiers, uniformity, and hardware behavior excluded.",
+        "input": "all 32-bit unsigned factors and 64-bit addends",
+        "modeled_widths": {
+          "factor_bits": 32,
+          "result_bits": 64
+        },
+        "opcodes": [
+          "IMAD.WIDE.U32",
+          "UIMAD.WIDE.U32"
+        ],
+        "proof_strength": "Full-width definitional instance of the proposed equation; not an independent circuit reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "imad_wide_signed_full_32x32_to_64_definition_instance",
+      "proved": true,
+      "scope": {
+        "boundary": "Carry outputs, register pairing/encoding, modifiers, uniformity, and hardware behavior excluded.",
+        "input": "all 32-bit two's-complement factors and 64-bit addends",
+        "modeled_widths": {
+          "factor_bits": 32,
+          "result_bits": 64
+        },
+        "opcodes": [
+          "IMAD.WIDE",
+          "UIMAD.WIDE"
+        ],
+        "proof_strength": "Full-width definitional instance of the proposed equation; not an independent circuit reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "lea_unsigned_full_32_to_64_no_carry_composition",
+      "proved": true,
+      "scope": {
+        "boundary": "Arbitrary shifts, register encoding, predicate encoding, uniformity, and hardware behavior excluded.",
+        "input": "all 64-bit bases and 32-bit indices for fixed shift three under zero low-half carry",
+        "modeled_widths": {
+          "address_bits": 64,
+          "index_bits": 32
+        },
+        "opcodes": [
+          "LEA",
+          "LEA.HI",
+          "ULEA",
+          "ULEA.HI"
+        ],
+        "premise": "LEA and ULEA share the modeled arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Full-width compositional instance of the proposed equation; not an independent implementation reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "lea_unsigned_full_32_to_64_x_carry_composition",
+      "proved": true,
+      "scope": {
+        "boundary": "Arbitrary shifts, register encoding, predicate encoding, uniformity, and hardware behavior excluded.",
+        "input": "all 64-bit bases and 32-bit indices for fixed shift three with generated low-half carry",
+        "modeled_widths": {
+          "address_bits": 64,
+          "index_bits": 32
+        },
+        "opcodes": [
+          "LEA",
+          "LEA.HI.X",
+          "ULEA",
+          "ULEA.HI.X"
+        ],
+        "premise": "LEA and ULEA share the modeled arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Full-width compositional instance of the proposed equation; not an independent implementation reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "lea_sx32_full_32_to_64_no_carry_composition",
+      "proved": true,
+      "scope": {
+        "boundary": "Arbitrary shifts, register encoding, predicate encoding, uniformity, and hardware behavior excluded.",
+        "input": "all 64-bit bases and 32-bit indices for fixed shift three under zero low-half carry",
+        "modeled_widths": {
+          "address_bits": 64,
+          "index_bits": 32
+        },
+        "opcodes": [
+          "LEA",
+          "LEA.HI.SX32",
+          "ULEA",
+          "ULEA.HI.SX32"
+        ],
+        "premise": "LEA and ULEA share the modeled arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Full-width compositional instance of the proposed equation; not an independent implementation reference."
+      },
+      "solver_result": "unsat"
+    },
+    {
+      "counterexample": null,
+      "name": "lea_sx32_full_32_to_64_x_carry_composition",
+      "proved": true,
+      "scope": {
+        "boundary": "Arbitrary shifts, register encoding, predicate encoding, uniformity, and hardware behavior excluded.",
+        "input": "all 64-bit bases and 32-bit indices for fixed shift three with generated low-half carry",
+        "modeled_widths": {
+          "address_bits": 64,
+          "index_bits": 32
+        },
+        "opcodes": [
+          "LEA",
+          "LEA.HI.X.SX32",
+          "ULEA",
+          "ULEA.HI.X.SX32"
+        ],
+        "premise": "LEA and ULEA share the modeled arithmetic; uniform-register selection and warp-uniform behavior are excluded.",
+        "proof_strength": "Full-width compositional instance of the proposed equation; not an independent implementation reference."
+      },
+      "solver_result": "unsat"
+    }
+  ],
+  "proposed_memory_operand_roles": {
+    "LDG": [
+      [
+        "candidate_read",
+        "global"
+      ]
+    ],
+    "LDGSTS": [
+      [
+        "candidate_write",
+        "shared"
+      ],
+      [
+        "candidate_read",
+        "global"
+      ]
+    ],
+    "STG": [
+      [
+        "candidate_write",
+        "global"
+      ]
+    ]
+  },
+  "proposed_memory_widths_bytes": {
+    "LDG.E": 4,
+    "LDG.E.64": 8,
+    "LDG.E.LTC128B.128": 16,
+    "LDGSTS.E.BYPASS.LTC128B.128": 16,
+    "STG.E.128": 16,
+    "STG.E.64": 8
+  },
+  "proved": 54,
+  "scope": "Proposed bitvector, abstract IEEE-754, control, and byte-array memory semantics for selected opcode forms observed in attested CUDA functions; not NVIDIA-certified SASS semantics.",
+  "solver": {
+    "name": "Z3",
+    "version": "4.15.3"
+  },
+  "total": 54
+}

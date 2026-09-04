@@ -1,0 +1,11 @@
+{
+  "attempted": true,
+  "error_codes": [],
+  "impact": null,
+  "output_sha256": "cffdea337b9cedc917b1d5d76b3884075b40897ec4f950fc035fd18e6952c533",
+  "permission_granted": true,
+  "record_sha256": "1b2df23f6646b79132da2b76275616fd7bed1a0f3f7b49d41be89f70ad4d49de",
+  "returncode": 0,
+  "scope": "Environment capability probe for launch-specific Nsight Compute evidence; not a Gemma-kernel attestation.",
+  "tool": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.2.1.0 (build 35987062) (public-release)"
+}
