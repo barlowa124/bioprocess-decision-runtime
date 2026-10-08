@@ -64,6 +64,99 @@ Two earlier bounded studies are retained for context: capturing and intervening 
 - Presence-driven IR compilation across the Gemma family instead of a fixed 270M structure: `layer_types` derived from `sliding_window_pattern` when absent, optional q/k pre-norms and embedding scale, single or dual rotary embeddings, linear `rope_scaling` bound to a `position_scaling` attribute (other scaling families still reject), tied or explicit `lm_head`, and optional `sliding_window`. This is structural program generation only. Per-checkpoint bit-exact certificates remain separately executed evidence, and the compiled program's own qualification flags stay false
 - The same compiler covers standard decoder families (Qwen-2/Llama-style) via declared-opcode extensions: `RMS_NORM_PLAIN` for non-offset normalization weights, `LINEAR_BIAS` for biased projections, `SILU` for SwiGLU activation, residual-then-norm layer layout when feedforward sandwich norms are absent, `head_dim` derived from `hidden_size / heads` when unconfigured, `use_sliding_window: false` honored over a present window value, and no embedding scale. Extended-family programs declare the full semantics table while legacy-only programs keep the original 20-entry set, so a recompiled pinned-270m program reproduces its frozen `program_sha256` byte-identically. Unknown families, unknown `hidden_act` values, non-linear rope scaling and inconsistent norm layouts reject instead of compiling an unverified structure
 
+### Architecture deconstructor
+
+The architecture-first deconstructor inspects a frozen manifest without loading a model. Its explicit adapter catalog covers candidate Gemma text, Qwen2 and Llama layouts. Compilation checks manifest integrity, tensor shapes, dtype bindings and trainable-parameter coverage. A compiled report establishes structural lowering only. Numerical equivalence, independent primitive qualification and deployed-backend correspondence remain unestablished.
+
+```bash
+python -m bioprocess_runtime.deconstructor --catalog
+python -m bioprocess_runtime.deconstructor --manifest artifacts/model_manifest.json --report artifacts/model_support.json --program artifacts/model_program.json
+```
+
+Output paths must be new. Rejected manifests produce a blocker report and no program.
+
+Independent-execution coverage follows only the dependency cone of the selected target. It reports source-declared implementations and the current engine's pinned-program restriction. An optional index certificate is checked without reexecution and remains historical bounded conformance, not qualification of the target domain. A blocked coverage report is a successful diagnostic, not authorization to run the model.
+
+```bash
+python -m bioprocess_runtime.deconstructor --coverage artifacts/model_program.json --report artifacts/model_coverage.json
+python -m bioprocess_runtime.deconstructor --coverage artifacts/model_program.json --target hidden.0 --report artifacts/embedding_coverage.json
+```
+
+The standalone LINEAR_BIAS candidate uses finite BF16 inputs and weights. Products and a left-to-right reduction round to FP32. Bias is added in FP32 before the BF16 output cast. Exact-rational helpers perform the rounding without framework arithmetic. Nonfinite inputs and overflowing intermediates or outputs are rejected. This is a separately versioned arithmetic order, not an identified deployed GEMM kernel. It is not registered with the pinned independent dispatcher, and all qualification flags remain false.
+
+```python
+from bioprocess_runtime.standard_decoder_primitives import linear_bias_candidate
+result = linear_bias_candidate([[0x3f80, 0x3b80]], [[0x3f80, 0x3f80]],
+                               [0x3b80], retain_steps=True)
+print(result['output_bits'])
+```
+
+The standalone RMS_NORM_PLAIN candidate uses a sequential FP32 sum of rounded squares. Its reciprocal square root is rounded to FP32 using exact squared-midpoint comparisons. The normalized stream is cast to BF16 before the BF16 weight multiply. Epsilon is supplied as positive finite FP32 bits. Optional traces record the reduction and normalization stages. This order has not been matched to a deployed backend, and the operation remains unavailable in the pinned independent dispatcher.
+
+```python
+from bioprocess_runtime.standard_decoder_norm import rms_norm_plain_candidate
+result = rms_norm_plain_candidate([[0x4040, 0x4080]], [0x4000, 0xbf80],
+                                 0x40600000, retain_steps=True)
+print(result['output_bits'])
+```
+
+The standalone SILU candidate accepts finite BF16 values in the inclusive interval `[-16,16]`. Rational Taylor bounds enclose the exponential. Sigmoid is rounded to FP32 only when both interval endpoints round to the same bits. The candidate then rounds the product to FP32 and casts to BF16. Inputs outside the domain or unresolved rounding cause abstention. This staged order is not identified as a deployed fused SILU kernel. All decoder qualification flags remain false.
+
+```python
+from bioprocess_runtime.standard_decoder_silu import silu_candidate
+result = silu_candidate([[0x0000, 0x3f80, 0xbf80]], retain_steps=True)
+print(result['output_bits'])
+```
+
+Candidate instructions can now be bound to a source-pinned execution profile. The runner resolves batch and sequence dimensions, checks BF16 snapshot shapes and little-endian tensor hashes, and requires exact snapshot coverage for the selected instruction. Parameter bytes must match the frozen IR commitments. Boundary inputs are supplied by the caller. They are not evidence that upstream instructions ran. The resulting trace binds the instruction and candidate profile to input/output commitments. Replay verification recomputes the candidate instead of trusting a rehashed report. This is a single-instruction diagnostic, not a complete decoder execution or deployed-backend qualification.
+
+Set `INSTRUCTION_ID` to the ID of a candidate operation in your program (`LINEAR_BIAS`, `RMS_NORM_PLAIN` or `SILU`). Snapshot banks are JSON objects keyed by IR tensor name. `make_bfloat16_snapshot` builds the `bfloat16_tensor_bits_le_v1` format. Output paths must be new.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run profile --program artifacts/model_program.json --instruction "$INSTRUCTION_ID" --batch-size 1 --sequence-length 2 --output artifacts/instruction_profile.json
+python -m bioprocess_runtime.standard_decoder_run execute --program artifacts/model_program.json --profile artifacts/instruction_profile.json --inputs artifacts/input_snapshots.json --parameters artifacts/parameter_snapshots.json --output artifacts/instruction_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run verify --program artifacts/model_program.json --profile artifacts/instruction_profile.json --inputs artifacts/input_snapshots.json --parameters artifacts/parameter_snapshots.json --report artifacts/instruction_execution.json
+```
+
+Connected execution now accepts token IDs and the complete reached parameter snapshot bank. It computes intermediate states freshly instead of accepting boundary activations. The supported early targets include `hidden.0`, `layer.0.attention.normalized` and biased `layer.0.query.flat`, `layer.0.key.flat` or `layer.0.value.flat`. Reached unsupported operations are rejected before execution. Traces chain from the token-byte commitment through each instruction. The first connected profile requires a full embedding table of at most `65536` elements and retains the candidate work limits. It is a bounded candidate diagnostic, not a complete attention block or deployed-backend qualification.
+
+The tokens file is a plain nested integer JSON array matching the profile batch and sequence dimensions. The parameter bank accepts only reached weight snapshots. Boundary activations are not accepted.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.query.flat --batch-size 1 --sequence-length 4 --output artifacts/cone_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/connected_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/connected_execution.json
+```
+
+A separate v2 connected profile adds exact head splitting and concatenation, contiguous KV-head repetition and fresh position indices. Select it with `cone-profile --profile-version v2`. Execution and verification dispatch from the saved profile ID. The default remains v1, whose source and report format are unchanged. New reachable targets include `position_ids`, `layer.0.query.heads`, `layer.0.key.heads`, `layer.0.value.heads` and `layer.0.value.repeated`. Position indices have shape `[1,S]` even with multiple batches. Rotary sine/cosine generation and rotated Q/K remain unsupported. The existing finite-data and work limits still apply, and qualification flags remain false.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.value.repeated --batch-size 1 --sequence-length 4 --profile-version v2 --output artifacts/cone_v2_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v2_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v2_execution.json
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v2_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v2_execution.json
+```
+
+Standalone rotary candidates now generate BF16 cosine/sine tables from explicit FP32 frequency bits and position IDs. Exact rational Taylor intervals resolve FP32 trigonometric rounding for angles with magnitude at most `32` radians. Position indices are limited to `65535`, and attention scaling must be one. Linear position scaling is rounded in FP32 before the frequency multiply. Application rounds each BF16 product before the BF16 sum. Supplied application tables are not treated as verified table-generation evidence. These operations are not yet registered in the v1/v2 connected executors, and backend qualification remains false.
+
+The request file is a JSON object. `rotary-table` requires `position_ids` and `inverse_frequency_f32_bits` and accepts `batch_size`, `position_scale_f32_bits`, `attention_scale_f32_bits`, `retain_steps` and `max_terms`. `rotary-apply` requires `query_bits`, `key_bits`, `cosine_bits` and `sine_bits` and accepts `retain_steps`. Other keys are rejected. `rotary-verify --operation {table,apply}` recomputes the candidate from the request file and compares the sealed report byte commitments.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run rotary-table --request artifacts/rotary_table_request.json --output artifacts/rotary_table_report.json
+python -m bioprocess_runtime.standard_decoder_run rotary-verify --operation table --request artifacts/rotary_table_request.json --report artifacts/rotary_table_report.json
+python -m bioprocess_runtime.standard_decoder_run rotary-apply --request artifacts/rotary_apply_request.json --output artifacts/rotary_apply_report.json
+python -m bioprocess_runtime.standard_decoder_run rotary-verify --operation apply --request artifacts/rotary_apply_request.json --report artifacts/rotary_apply_report.json
+```
+
+The separate v3 connected profile binds full FP32 inverse-frequency snapshots and generates rotary tables in the same token-rooted run. It reaches `rotary.global.cosine`, `rotary.global.sine`, rotated query/key tensors and repeated rotated keys. Table and application inputs are linked through instruction traces. External activation/table snapshots are rejected. The angle-domain check runs before prefix arithmetic. Frequency snapshots use `float32_tensor_bits_le_v1` with little-endian tensor-byte commitments. Choose `--profile-version v3`. Execution and replay verification dispatch from the saved profile ID. V1 remains the default. The older profiles and pinned Gemma engine are unchanged. Attention matrix products and softmax are still unsupported, and backend qualification remains false.
+
+The v3 parameter bank must include the full FP32 inverse-frequency snapshot alongside the BF16 weights. `make_float32_snapshot` from `standard_decoder_cone_v3` constructs the `float32_tensor_bits_le_v1` format. Supplied cosine/sine tables are not accepted.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.query.rotary --batch-size 1 --sequence-length 3 --profile-version v3 --output artifacts/cone_v3_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v3_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v3_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v3_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v3_execution.json
+```
+
 ## Toward explaining a writing failure (in progress)
 
 The companion [oncology-coscientist](https://github.com/barlowa124/oncology-coscientist)
