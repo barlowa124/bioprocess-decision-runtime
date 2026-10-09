@@ -129,7 +129,14 @@ def independent_execution_coverage(program: Any, *, target: str = "selected_toke
         return finish()
     candidate_profiles: dict[str, list[str]] = {}
     for source_file in ("standard_decoder_primitives.py", "standard_decoder_norm.py",
-                        "standard_decoder_silu.py", "standard_decoder_rotary.py"):
+                        "standard_decoder_silu.py", "standard_decoder_rotary.py",
+                        "standard_decoder_attention.py",
+                        "standard_decoder_softmax.py",
+                        "standard_decoder_linear.py",
+                        "standard_decoder_residual.py",
+                        "standard_decoder_product.py",
+                        "standard_decoder_selection.py",
+                        "standard_decoder_softcap.py"):
         try:
             candidate_opcodes, candidate_hash = _source_declaration(source_file, "CANDIDATE_OPCODES")
             candidate_profile, profile_hash = _source_declaration(source_file, "PROFILE_ID")

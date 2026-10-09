@@ -387,9 +387,11 @@ class CoverageReportTests(unittest.TestCase):
             self.assertFalse(coverage[flag])
 
     def test_standalone_candidate_inventory(self):
-        coverage = independent_execution_coverage(self.program)
+        coverage = independent_execution_coverage(_program_for(
+            _manifest(config={**QWEN_CONFIG,
+                              "final_logit_softcapping": 30})))
         candidates = coverage["standalone_arithmetic_candidates"]
-        self.assertEqual(len(candidates), 4)
+        self.assertEqual(len(candidates), 11)
         expected = (
             ("standard_decoder_primitives.py",
              "standard-decoder-linear-bias-sequential-f32-v1",
@@ -403,6 +405,28 @@ class CoverageReportTests(unittest.TestCase):
             ("standard_decoder_rotary.py",
              "standard-decoder-bounded-rotary-v1",
              ["ROTARY_APPLY_PAIR", "ROTARY_TABLE"]),
+            ("standard_decoder_attention.py",
+             "standard-decoder-attention-matmul-sequential-f32-v1",
+             ["MATMUL_AV", "MATMUL_QK"]),
+            ("standard_decoder_softmax.py",
+             "standard-decoder-score-softmax-sequential-f32-v1",
+             ["SOFTMAX"]),
+            ("standard_decoder_linear.py",
+             "standard-decoder-linear-sequential-f32-v1",
+             ["LINEAR"]),
+            ("standard_decoder_residual.py",
+             "standard-decoder-residual-add-bf16-rne-v1",
+             ["ADD"]),
+            ("standard_decoder_product.py",
+             "standard-decoder-gated-product-bf16-rne-v1",
+             ["MUL"]),
+            ("standard_decoder_selection.py",
+             "standard-decoder-finite-bf16-lowest-index-argmax-v1",
+             ["ARGMAX"]),
+            ("standard_decoder_softcap.py",
+             "standard-decoder-softcap-bf16-intermediates-bounded-"
+             "tanh-v1",
+             ["SOFTCAP"]),
         )
         for (filename, profile_id, opcodes), candidate in zip(
                 expected, candidates):
@@ -419,18 +443,22 @@ class CoverageReportTests(unittest.TestCase):
                              for _, profile_id, opcodes in expected
                              for opcode in opcodes}
         for opcode in ("LINEAR_BIAS", "RMS_NORM_PLAIN", "SILU",
-                       "ROTARY_TABLE", "ROTARY_APPLY_PAIR"):
+                       "ROTARY_TABLE", "ROTARY_APPLY_PAIR",
+                       "MATMUL_QK", "MATMUL_AV", "SOFTMAX", "LINEAR",
+                       "ADD", "MUL", "ARGMAX", "SOFTCAP"):
             self.assertEqual(
                 rows[opcode]["standalone_candidate_profile_ids"],
                 [profile_by_opcode[opcode]])
             self.assertFalse(rows[opcode]["primitive_semantics_qualified"])
-        for opcode in ("LINEAR_BIAS", "RMS_NORM_PLAIN", "SILU"):
+        for opcode in ("LINEAR_BIAS", "RMS_NORM_PLAIN", "SILU",
+                       "SOFTCAP"):
             self.assertFalse(rows[opcode]["implementation_declared"])
         for opcode, row in rows.items():
             if opcode not in profile_by_opcode:
                 self.assertEqual(row["standalone_candidate_profile_ids"], [])
         self.assertEqual(coverage["missing_independent_opcodes"],
-                         ["LINEAR_BIAS", "RMS_NORM_PLAIN", "SILU"])
+                         ["LINEAR_BIAS", "RMS_NORM_PLAIN", "SILU",
+                          "SOFTCAP"])
         self.assertEqual(coverage["status"], "blocked")
         for flag in QUALIFICATION_FLAGS:
             self.assertFalse(coverage[flag])
@@ -443,13 +471,21 @@ class CoverageReportTests(unittest.TestCase):
         for row in coverage["opcodes"]:
             self.assertEqual(row["standalone_candidate_profile_ids"], [])
         candidates = coverage["standalone_arithmetic_candidates"]
-        self.assertEqual(len(candidates), 4)
+        self.assertEqual(len(candidates), 11)
         self.assertEqual(
             {candidate["profile_id"] for candidate in candidates},
             {"standard-decoder-linear-bias-sequential-f32-v1",
              "standard-decoder-rms-norm-plain-sequential-f32-v1",
              "standard-decoder-silu-bounded-sigmoid-f32-v1",
-             "standard-decoder-bounded-rotary-v1"})
+             "standard-decoder-bounded-rotary-v1",
+             "standard-decoder-attention-matmul-sequential-f32-v1",
+             "standard-decoder-score-softmax-sequential-f32-v1",
+             "standard-decoder-linear-sequential-f32-v1",
+             "standard-decoder-residual-add-bf16-rne-v1",
+             "standard-decoder-gated-product-bf16-rne-v1",
+             "standard-decoder-finite-bf16-lowest-index-argmax-v1",
+             "standard-decoder-softcap-bf16-intermediates-bounded-"
+             "tanh-v1"})
         self.assertEqual(coverage["status"], "blocked")
         for flag in QUALIFICATION_FLAGS:
             self.assertFalse(coverage[flag])
@@ -520,6 +556,28 @@ class CoverageReportTests(unittest.TestCase):
             ("standard_decoder_rotary.py",
              "standard-decoder-bounded-rotary-v1",
              ["ROTARY_APPLY_PAIR", "ROTARY_TABLE"]),
+            ("standard_decoder_attention.py",
+             "standard-decoder-attention-matmul-sequential-f32-v1",
+             ["MATMUL_AV", "MATMUL_QK"]),
+            ("standard_decoder_softmax.py",
+             "standard-decoder-score-softmax-sequential-f32-v1",
+             ["SOFTMAX"]),
+            ("standard_decoder_linear.py",
+             "standard-decoder-linear-sequential-f32-v1",
+             ["LINEAR"]),
+            ("standard_decoder_residual.py",
+             "standard-decoder-residual-add-bf16-rne-v1",
+             ["ADD"]),
+            ("standard_decoder_product.py",
+             "standard-decoder-gated-product-bf16-rne-v1",
+             ["MUL"]),
+            ("standard_decoder_selection.py",
+             "standard-decoder-finite-bf16-lowest-index-argmax-v1",
+             ["ARGMAX"]),
+            ("standard_decoder_softcap.py",
+             "standard-decoder-softcap-bf16-intermediates-bounded-"
+             "tanh-v1",
+             ["SOFTCAP"]),
         ]
         for failed, _, failed_opcodes in declarations:
             kept = [(filename, profile_id, opcodes)
@@ -534,7 +592,9 @@ class CoverageReportTests(unittest.TestCase):
 
             with mock.patch.object(deconstructor, "_source_declaration",
                                    side_effect=flaky):
-                coverage = independent_execution_coverage(self.program)
+                coverage = independent_execution_coverage(_program_for(
+                    _manifest(config={**QWEN_CONFIG,
+                                      "final_logit_softcapping": 30})))
             self.assertEqual(coverage["status"], "blocked")
             self.assertIn("unavailable_candidate_declarations",
                           _blocker_codes(coverage))
@@ -615,6 +675,93 @@ class CoverageReportTests(unittest.TestCase):
 
         tampered = copy.deepcopy(coverage)
         tampered["standalone_arithmetic_candidates"][3][
+            "source_sha256"] = "1" * 64
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][4][
+            "profile_id"] = "standard-decoder-attention-matmul-sequential-f32-v2"
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][4][
+            "source_sha256"] = "1" * 64
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][5][
+            "profile_id"] = "standard-decoder-score-softmax-sequential-f32-v2"
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][5][
+            "source_sha256"] = "1" * 64
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][6][
+            "profile_id"] = "standard-decoder-linear-sequential-f32-v2"
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][6][
+            "source_sha256"] = "1" * 64
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][7][
+            "profile_id"] = "standard-decoder-residual-add-bf16-rne-v2"
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][7][
+            "source_sha256"] = "1" * 64
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][8][
+            "profile_id"] = "standard-decoder-gated-product-bf16-rne-v2"
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][8][
+            "source_sha256"] = "1" * 64
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][9][
+            "profile_id"] = (
+                "standard-decoder-finite-bf16-lowest-index-argmax-v2")
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][9][
+            "source_sha256"] = "1" * 64
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][10][
+            "profile_id"] = (
+                "standard-decoder-softcap-bf16-intermediates-"
+                "bounded-tanh-v2")
+        self.assertFalse(verify_independent_execution_coverage(
+            self.program, rehashed(tampered))["valid"])
+
+        tampered = copy.deepcopy(coverage)
+        tampered["standalone_arithmetic_candidates"][10][
             "source_sha256"] = "1" * 64
         self.assertFalse(verify_independent_execution_coverage(
             self.program, rehashed(tampered))["valid"])

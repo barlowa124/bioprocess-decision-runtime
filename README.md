@@ -157,6 +157,179 @@ python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifac
 python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v3_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v3_execution.json
 ```
 
+Standalone attention matrix-product candidates now cover `MATMUL_QK` and `MATMUL_AV`. Products round to FP32, accumulation runs left-to-right with FP32 rounding after each add, and outputs cast to BF16. Batch and head dimensions must match explicitly. No fused accumulation or implicit broadcasting is used. Supplied AV coefficients are not evidence of softmax generation. These reduction semantics have not been matched to a deployed GEMM or SDPA backend.
+
+The request file is a JSON object requiring `opcode`, `left_bits` and `right_bits` with optional `retain_steps` and `max_scalar_products`. `opcode` selects `MATMUL_QK` or `MATMUL_AV`. `attention-verify` reruns the request against the sealed report byte commitments.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run attention-matmul --request artifacts/attention_matmul_request.json --output artifacts/attention_matmul_report.json
+python -m bioprocess_runtime.standard_decoder_run attention-verify --request artifacts/attention_matmul_request.json --report artifacts/attention_matmul_report.json
+```
+
+The focused v4 score profile executes one fresh v3 rotary prefix and then the terminal QK instruction. It reuses the query sibling produced in that same run rather than rerunning shared dependencies or accepting a cached activation. Its target is an unscaled attention-score tensor such as `layer.0.attention.unscaled_scores`. Select `--profile-version v4`. Earlier profiles remain unchanged and v1 remains the default. Scaling, masking, softmax and attention outputs are still outside this connected profile. All qualification flags remain false.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.attention.unscaled_scores --batch-size 1 --sequence-length 3 --profile-version v4 --output artifacts/cone_v4_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v4_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v4_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v4_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v4_execution.json
+```
+
+The separate v5 probability profile runs one fresh v4 score prefix. Its suffix applies FP32 score scaling and generates a causal mask. BF16 mask addition feeds the candidate softmax. Exponentials use rational bounds for FP32 rounding. Deeply negative shifts use a recorded underflow premise. The mask has shape `[1,1,S,S]` and broadcasts only across batch and head axes. The independent mask branch is evaluated after the score prefix, and the profile records both canonical dependency order and actual evaluation order. BF16 probabilities are not renormalized after casting, so their row sums need not equal one exactly. Select `--profile-version v5` for `layer.0.attention.probability`. Attention output/value aggregation and deployed-backend qualification remain unfinished. V1 remains the default.
+
+The `softmax` request file is a JSON object requiring `score_bits` (nested BF16 rank-4) with optional `retain_steps` and `max_exp_terms`.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run softmax --request artifacts/softmax_request.json --output artifacts/softmax_report.json
+python -m bioprocess_runtime.standard_decoder_run softmax-verify --request artifacts/softmax_request.json --report artifacts/softmax_report.json
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.attention.probability --batch-size 1 --sequence-length 3 --profile-version v5 --output artifacts/cone_v5_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v5_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v5_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v5_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v5_execution.json
+```
+
+The separate v6 profile projects values from normalization generated in the same fresh probability prefix, then splits and repeats value heads before probability-times-value aggregation. It can also concatenate the resulting attention heads. The value branch is evaluated after the probability prefix without rerunning shared normalization. The profile records canonical dependency order separately from actual evaluation order. Full reached value weights and biases are checked before prefix execution. Choose `--profile-version v6` for `layer.0.attention.head_output` or `layer.0.attention.concatenated`. External value/probability snapshots are rejected. Output projection, residual/MLP execution and deployed-backend qualification remain unfinished. V1 remains the default.
+
+The v6 bank includes `v_proj.weight` and `v_proj.bias` alongside the existing reached parameters.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.attention.concatenated --batch-size 1 --sequence-length 3 --profile-version v6 --output artifacts/cone_v6_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v6_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v6_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v6_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v6_execution.json
+```
+
+The separate v7 profile applies attention output projection to heads concatenated in the same fresh aggregation run. Both unbiased `LINEAR` and biased `LINEAR_BIAS` output projections are admitted when their full parameter bytes match the frozen IR. Unbiased projection uses the shared sequential FP32 product/add reduction and performs no bias addition. Output weights and optional biases are checked before running the prefix. Select `--profile-version v7` for `layer.0.attention.projected`. Residual and MLP execution remain unsupported. Candidate execution does not establish native GEMM or deployed-backend equivalence. V1 remains the default.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.attention.projected --batch-size 1 --sequence-length 3 --profile-version v7 --output artifacts/cone_v7_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v7_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v7_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v7_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v7_execution.json
+```
+
+A standalone `LINEAR` candidate covers an unbiased rank-2 BF16 matrix product through the same shared sequential reduction. Requests require `input_bits` and `weight_bits` as nested 2D BF16 bit lists. The optional `retain_steps` and `max_scalar_products` fields bound trace retention and reduction work.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run linear --request artifacts/linear_request.json --output artifacts/linear_report.json
+python -m bioprocess_runtime.standard_decoder_run linear-verify --request artifacts/linear_request.json --report artifacts/linear_report.json
+```
+
+The separate v8 profile executes the first-layer attention path with retained intermediate states, then adds the original embedding to its fresh output projection. Each reached instruction runs once. Residual addition rounds the exact sum directly to BF16 and rejects overflow. Its operands must have equal `[B,S,H]` dimensions without broadcasting. Select `--profile-version v8` for `layer.0.post_attention_residual`. The earlier report formats remain unchanged. Post-attention normalization and MLP execution remain unsupported. Backend correspondence and global qualification remain unestablished.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.post_attention_residual --batch-size 1 --sequence-length 3 --profile-version v8 --output artifacts/cone_v8_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v8_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v8_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v8_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v8_execution.json
+```
+
+The separate v9 profile normalizes the first-layer attention residual from one fresh v8 run. Its target is `layer.0.mlp.normalized`. It uses the existing plain RMS candidate, which casts normalized values to BF16 before multiplying by BF16 weights. All reached parameters, including `post_attention_layernorm.weight`, are checked before prefix execution. Cached residuals or normalized activations are rejected. Select `--profile-version v9`. MLP projection and activation remain unsupported. Earlier profiles remain unchanged and global qualification flags remain false.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.mlp.normalized --batch-size 1 --sequence-length 3 --profile-version v9 --output artifacts/cone_v9_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v9_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v9_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v9_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v9_execution.json
+```
+
+The separate v10 profile extends one fresh v9 normalization run through selected MLP gate/up projections and bounded SILU. The product target evaluates both projections in that same run, then multiplies the rounded gate activation by the fresh up output. Both biased and unbiased projections are supported when declared by the IR. Select `--profile-version v10` for `layer.0.mlp.gate`, `layer.0.mlp.up`, `layer.0.mlp.activated_gate` or `layer.0.mlp.product`. SILU still accepts only finite BF16 inputs within `[-16,16]`. Its work limits remain unchanged. The separate MUL candidate rounds the exact product once to BF16, rejects overflow and requires equal explicit dimensions. All reached parameter snapshots are checked before prefix execution. Down projection and the final MLP residual remain unsupported. V1-v9 source and report contracts are unchanged. V10 reports keep the full-MLP and global-exactness gates false.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target layer.0.mlp.product --batch-size 1 --sequence-length 3 --profile-version v10 --output artifacts/cone_v10_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v10_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v10_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v10_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v10_execution.json
+```
+
+The separate v11 profile runs one fresh gated-product prefix followed by the first layer's down projection, biased or unbiased when declared by the IR. For `hidden.1` it adds that down output to the original attention residual computed in the same run. Neither the residual nor the product is accepted externally. Every reached down parameter is verified before prefix execution. Select `--profile-version v11` for `layer.0.mlp.down` or `hidden.1`. The first-layer output is executable under bounded candidate semantics. This does not establish numerical or backend qualification. Execution in later layers stays blocked, while final normalization and logits remain outside the profile. All qualification gates including `full_first_layer_qualified` stay false.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target hidden.1 --batch-size 1 --sequence-length 3 --profile-version v11 --output artifacts/cone_v11_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v11_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v11_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v11_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v11_execution.json
+```
+
+The separate v12 profile executes a complete-layer prefix in the original IR's canonical order. Its `hidden.N` target must lie within the model depth and profile budgets. Shared dependencies such as the embedding, rotary tables and causal mask run once. Each layer consumes the previous fresh hidden state. It supports the plain RMS/SILU decoder template. Optional QK norms and bias-present or bias-free projections are admitted when declared by the IR. Full and sliding attention masks are both supported. Every reached parameter, including later-layer weights, is checked before any arithmetic. Cached global or per-layer states are rejected. Existing candidate domains are unchanged. A prefix can reach at most 64 layers. Its instruction budget is 4096. The matrix scalar-product budget and tensor-output-element budget are each `1<<20`. Final normalization and logits remain outside the profile. No numerical or backend qualification is established.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target hidden.2 --batch-size 1 --sequence-length 3 --profile-version v12 --output artifacts/cone_v12_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v12_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v12_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v12_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v12_execution.json
+```
+
+The separate v13 profile runs all admitted layers once. Its final suffix first applies plain RMS normalization and then selects the last token row. The LM head produces raw logits from that row. Select `--profile-version v13` for `hidden.final`, `hidden.last` or `logits.last`. The head uses its own weight when the IR declares one. Otherwise it reuses the embedding commitment. A head bias is admitted whenever the IR declares one. Every reached final parameter is checked before prefix execution, and the final suffix counts inside the inherited work and storage budgets. Cached final activations are rejected. `logits.last` is computed before any final softcap. Softcap and token selection remain unsupported. Earlier executors are unchanged, and no numerical, backend or global qualification is established.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target logits.last --batch-size 1 --sequence-length 1 --profile-version v13 --output artifacts/cone_v13_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v13_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v13_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v13_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v13_execution.json
+```
+
+The separate v14 profile runs one fresh raw-logit prefix and then a finite BF16 numeric `ARGMAX`. Ties select the lowest vocabulary index and signed zeros compare equal. Nonfinite logits are rejected. Its `selected_token_id` output is an int64 batch vector. Select `--profile-version v14` for `selected_token_id`. All reached parameters are checked before the prefix, and cached logits or token IDs are disallowed. A program whose selection node depends on an unsupported final softcap is rejected before execution rather than silently selecting from raw logits. Sampling and multi-step generation remain outside this profile. Existing bounded primitive domains are unchanged, and all qualification flags including `full_selection_qualified` stay false.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target selected_token_id --batch-size 1 --sequence-length 1 --profile-version v14 --output artifacts/cone_v14_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v14_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v14_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v14_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v14_execution.json
+```
+
+The standalone SOFTCAP candidate preserves BF16 intermediate casts after division and tanh. Scalar division and multiplication round to FP32 before their BF16 casts. Rational exponential bounds determine tanh rounding to FP32. Requests use `input_bits` and `cap_f32_bits`, with optional `retain_steps`, `max_elements` and `max_terms`. The absolute value of the rounded ratio must not exceed 16. The tensor limit is 4096 elements. Unsupported inputs or unresolved rounding reject execution. The standalone commands do not establish upstream decoder execution. V14 still rejects softcap-dependent selection, and backend qualification remains false.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run softcap --request artifacts/softcap_request.json --output artifacts/softcap_report.json
+python -m bioprocess_runtime.standard_decoder_run softcap-verify --request artifacts/softcap_request.json --report artifacts/softcap_report.json
+```
+
+The separate v15 profile runs one fresh raw-logit prefix. The bounded SOFTCAP candidate then consumes the fresh logits, followed by an optional finite BF16 `ARGMAX`. Select `--profile-version v15` for `logits.final` or `selected_token_id`. The IR cap must be positive and exactly representable in FP32. At most 4096 logit values are admitted. A rounded ratio whose magnitude exceeds 16 after fresh logits rejects execution rather than silently using raw logits. Capped rounding can produce ties the raw logits lack, and selection always consumes the capped tensor. Attention softcap stays outside the admitted cone. This profile performs one decoding step without sampling. Backend qualification remains false. Earlier profiles and the v1 default are unchanged.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run cone-profile --program artifacts/model_program.json --target selected_token_id --batch-size 1 --sequence-length 1 --profile-version v15 --output artifacts/cone_v15_profile.json
+python -m bioprocess_runtime.standard_decoder_run cone-execute --program artifacts/model_program.json --profile artifacts/cone_v15_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/cone_v15_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run cone-verify --program artifacts/model_program.json --profile artifacts/cone_v15_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/cone_v15_execution.json
+```
+
+The v16 generation profile appends tokens through bounded full recomputation. It is not a cone profile version and has its own commands. The profile inspects the `selected_token_id` producer once and selects the v14 backend for raw `logits.last` or the v15 backend for capped `logits.final`. Every requested sequence length is pre-bound into one child profile before any arithmetic runs, and each step executes that fresh prefix with the current history. There is no KV cache, sampling, EOS stopping or tokenizer decode. Exactly `steps` tokens append to every batch row. Step count is limited to `8`. Aggregate budgets cover the entire run in addition to the single-step limits. All parameter bytes are validated before the first child call. Each step records a sealed trace record linked to the prior record and the child execution. `generation-verify` replays the original request. Backend qualification remains false.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run generation-profile --program artifacts/model_program.json --batch-size 1 --sequence-length 1 --steps 3 --output artifacts/generation_profile.json
+python -m bioprocess_runtime.standard_decoder_run generation-execute --program artifacts/model_program.json --profile artifacts/generation_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/generation_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run generation-verify --program artifacts/model_program.json --profile artifacts/generation_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/generation_execution.json
+```
+
+The v17 single-row EOS-stopping profile wraps the same orchestration. The caller supplies the EOS token ID list explicitly rather than drawing it from the configuration or tokenizer. Generation still recomputes the full prefix every step and stops after appending the first newly selected EOS token. The appended EOS appears in both the generated and final history, no step runs after the stop, an EOS that lands on the last requested step still counts as an EOS stop, and an EOS already present in the prompt is ignored. Admission requires exactly one batch row and at most `8` steps. The entire conservative child schedule is built before any prefix executes, so an unexecuted suffix still had to pass admission. Reports record derived declared-work counts for completed steps next to the worst-case schedule counts. These counts describe declared work and do not measure native kernel execution. The v16 fixed-step profile is unchanged.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run generation-eos-profile --program artifacts/model_program.json --batch-size 1 --sequence-length 1 --max-steps 3 --eos-token-ids 2 --output artifacts/generation_eos_profile.json
+python -m bioprocess_runtime.standard_decoder_run generation-eos-execute --program artifacts/model_program.json --profile artifacts/generation_eos_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/generation_eos_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run generation-eos-verify --program artifacts/model_program.json --profile artifacts/generation_eos_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/generation_eos_execution.json
+```
+
+Token ID `2` above is a synthetic example. A real EOS ID must be supplied by the caller and is never inferred.
+
+The v18 independent-row profile runs the v17 single-row profile once per row of a rectangular `[B,S]` prompt matrix. Rows execute sequentially in increasing input index. Each row stops on its own EOS and commits a ragged `[1,K]` generated snapshot and `[1,S+K]` final snapshot without padding. Rows that have stopped receive no further model calls. The EOS set is shared across rows and still comes from the caller. The profile admits at most `8` rows and `8` steps. Whole-batch budgets plus the batch-root token count are checked before the first row executes. Report counts are declared work for completed rows and the batch root. They do not measure native kernel execution. This executes rows serially and does not establish vectorized backend correspondence. All qualification flags remain false. Earlier v16 and v17 behavior is unchanged.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run generation-eos-batch-profile --program artifacts/model_program.json --batch-size 2 --sequence-length 1 --max-steps 3 --eos-token-ids 2 --output artifacts/generation_eos_batch_profile.json
+python -m bioprocess_runtime.standard_decoder_run generation-eos-batch-execute --program artifacts/model_program.json --profile artifacts/generation_eos_batch_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --output artifacts/generation_eos_batch_execution.json --retain-steps
+python -m bioprocess_runtime.standard_decoder_run generation-eos-batch-verify --program artifacts/model_program.json --profile artifacts/generation_eos_batch_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/generation_eos_batch_execution.json
+```
+
+Token ID `2` above is a synthetic example as before.
+
+Numerical inspection reports exact finite BF16 logit orderings observed in a replay-verified candidate generation. `generation-inspect` re-executes the bound backend across the whole receipt once and compares it canonically before any ranking runs. The summary then reads only the frozen replay. Per step it records the selected token ID and its append position. It also records leading raw logits and the logits consumed by selection, with original bits and exact rational values. The maximum tie count covers every vocabulary entry. A capped child also reports whether softcapping changed the winning token. Each step carries the child profile and execution hashes alongside the generation trace hash. For v18 receipts it also carries the batch row trace hash. The original program, profile, token matrix, parameter bank and generation receipt are required inputs. The `--top-k` option defaults to `5` and accepts `1` through `8`. It changes the displayed prefix only, never the selection. Receipt layouts from all three generation profiles are supported. Ragged EOS rows keep their own lengths. Output contains token IDs rather than decoded text. These are numerical observations. They establish no semantic reasoning, causal attribution or deployed-backend correspondence.
+
+```bash
+python -m bioprocess_runtime.standard_decoder_run generation-inspect --program artifacts/model_program.json --profile artifacts/generation_eos_batch_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/generation_eos_batch_execution.json --top-k 5 --output artifacts/generation_inspection.json
+python -m bioprocess_runtime.standard_decoder_run generation-inspect-verify --program artifacts/model_program.json --profile artifacts/generation_eos_batch_profile.json --tokens artifacts/tokens.json --parameters artifacts/parameter_snapshots.json --report artifacts/generation_eos_batch_execution.json --inspection artifacts/generation_inspection.json --top-k 5
+```
+
+A separate sealed workflow coordinates a fixed three-track evaluation for the pinned Gemma 3 270M checkpoint: entity/value retrieval, arithmetic reasoning and factual report writing. `prepare` emits the sealed plan declaring 36 cases, with 12 development and 24 heldout and four or eight per track respectively, plus mechanical gold answers, the pinned model asset hashes and the CUDA runtime contract. `acquire` runs the pinned checkpoint on the declared RTX 4090 host only and refuses on this Mac before any model import. The checkpoint and tokenizer assets must already exist under `--model-path` and are never downloaded. `assess` recounts the recorded observations against every declared check, `freeze` seals the hypothesis only after passing recorded native development evidence, and `verify` emits the sealed qualification report once heldout acquisition binds that freeze. The hypothesis head sites are a fixed candidate from prior copy-drift evidence and are not validated on these tracks. Heldout cases have not been acquired, so this workflow is not qualified. Case passes are observed evidence on finite declared cases rather than general understanding. The typed IR shares PyTorch primitives, so backend comparison is graph conformance on recorded contexts and not independent primitive or hardware proof. Offline verification checks artifact integrity and recounts declared results. It cannot re-acquire or establish authenticity. A failed report records which capability checks failed instead of forcing a pass threshold. All earlier execution contracts and their qualification flags are unchanged.
+
+```bash
+python -m bioprocess_runtime.gemma_qualification_run prepare --output artifacts/gemma_qualification_plan_v1_ready.json
+python -m bioprocess_runtime.gemma_qualification_run acquire --plan artifacts/gemma_qualification_plan_v1_ready.json --model-path .models/gemma-3-270m-it --stage development --output artifacts/gemma_qualification_development_v1.json
+python -m bioprocess_runtime.gemma_qualification_run assess --plan artifacts/gemma_qualification_plan_v1_ready.json --acquisition artifacts/gemma_qualification_development_v1.json --stage development --output artifacts/gemma_qualification_development_assessment_v1.json
+python -m bioprocess_runtime.gemma_qualification_run freeze --plan artifacts/gemma_qualification_plan_v1_ready.json --development artifacts/gemma_qualification_development_v1.json --output artifacts/gemma_qualification_freeze_v1.json
+python -m bioprocess_runtime.gemma_qualification_run acquire --plan artifacts/gemma_qualification_plan_v1_ready.json --model-path .models/gemma-3-270m-it --stage heldout --development artifacts/gemma_qualification_development_v1.json --freeze artifacts/gemma_qualification_freeze_v1.json --output artifacts/gemma_qualification_heldout_v1.json
+python -m bioprocess_runtime.gemma_qualification_run verify --plan artifacts/gemma_qualification_plan_v1_ready.json --development artifacts/gemma_qualification_development_v1.json --freeze artifacts/gemma_qualification_freeze_v1.json --heldout artifacts/gemma_qualification_heldout_v1.json --output artifacts/gemma_qualification_report_v1.json
+```
+
+The acquire commands run only on the pinned CUDA machine. The `--model-path` shown is a placeholder for an externally supplied checkpoint directory. Use the source-bound plan prepared with the current verifier. Earlier plans reject after source changes.
+
 ## Toward explaining a writing failure (in progress)
 
 The companion [oncology-coscientist](https://github.com/barlowa124/oncology-coscientist)
